@@ -1,6 +1,6 @@
 # 공학도의 전기차 노트
 
-배터리 열관리를 연구하는 공학도가 쓰는 전기차 배터리 관리 블로그입니다. [Astro](https://astro.build)로 만들고 GitHub Pages(https://joshua9528.github.io)에 게시합니다.
+배터리 열관리를 연구하는 공학도가 전기차 전반(배터리, 충전, 주행거리, 구동계, 차량 선택과 유지비 등)의 원리와 사용법을 풀어 쓰는 블로그입니다. [Astro](https://astro.build)로 만들고 GitHub Pages(https://joshua9528.github.io)에 게시합니다.
 
 ## 명령
 
