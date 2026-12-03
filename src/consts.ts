@@ -34,7 +34,7 @@ export const ADSENSE_CLIENT = '';
  * 비워 두면 분석 스크립트를 넣지 않고, 개인정보처리방침도 '방문 통계 도구를 쓰지 않음'으로 표시한다.
  * 채우면 모든 페이지 <head>에 gtag.js가 들어가고, 개인정보처리방침에 애널리틱스 항목이 나타난다.
  */
-export const GA_MEASUREMENT_ID = '';
+export const GA_MEASUREMENT_ID = 'G-LWKTKDY1X0';
 
 /** 광고 자리별 애드센스 광고 단위 ID. 승인 후 채운다. */
 export const AD_SLOTS = {
