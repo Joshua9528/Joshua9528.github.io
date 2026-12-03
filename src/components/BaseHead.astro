@@ -1,9 +1,9 @@
 ---
-// 모든 페이지의 <head>: 글꼴, 전역 스타일, SEO 메타 정보, 애드센스 스크립트 자리.
+// 모든 페이지의 <head>: 글꼴, 전역 스타일, SEO 메타 정보, 방문 통계(GA4)와 애드센스 스크립트 자리.
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
-import { ADSENSE_CLIENT, SITE_LOCALE, SITE_TITLE, SITE_VERIFICATION } from '../consts';
+import { ADSENSE_CLIENT, GA_MEASUREMENT_ID, SITE_LOCALE, SITE_TITLE, SITE_VERIFICATION } from '../consts';
 
 interface Props {
 	title: string;
@@ -81,5 +81,22 @@ const imageURL = image ? new URL(image.src, Astro.site).href : undefined;
 			src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
 			crossorigin="anonymous"
 		/>
+	)
+}
+
+{/* 구글 애널리틱스 4. 측정 ID는 src/consts.ts의 GA_MEASUREMENT_ID에서 관리한다. */}
+{
+	GA_MEASUREMENT_ID && (
+		<>
+			<script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
+			<script is:inline define:vars={{ id: GA_MEASUREMENT_ID }}>
+				window.dataLayer = window.dataLayer || [];
+				function gtag() {
+					dataLayer.push(arguments);
+				}
+				gtag('js', new Date());
+				gtag('config', id);
+			</script>
+		</>
 	)
 }

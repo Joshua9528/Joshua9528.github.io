@@ -1,5 +1,5 @@
 ---
-import { CONTACT_EMAIL, SITE_TITLE } from '../consts';
+import { CONTACT_EMAIL, GA_MEASUREMENT_ID, SITE_TITLE } from '../consts';
 import Base from '../layouts/Base.astro';
 
 const updated = '2026년 12월 4일';
@@ -56,7 +56,34 @@ const updated = '2026년 12월 4일';
 	</p>
 
 	<h2>방문 통계</h2>
-	<p>이 사이트는 현재 별도의 방문 통계 도구를 쓰지 않습니다. 쓰게 되면 이 문서에 먼저 적겠습니다.</p>
+	{
+		GA_MEASUREMENT_ID ? (
+			<>
+				<p>
+					이 사이트는 어떤 글이 많이 읽히고 방문자가 어떤 경로로 들어오는지 알기 위해 Google LLC의 Google 애널리틱스를
+					씁니다. Google 애널리틱스는 쿠키를 써서 다음과 같은 정보를 이름 없이 모읍니다.
+				</p>
+				<ul>
+					<li>본 페이지, 머문 시간, 스크롤 같은 페이지 이용 기록과 이 사이트로 들어온 경로(검색 엔진, 다른 사이트 링크 등)</li>
+					<li>기기 종류, 브라우저, 운영체제, 화면 크기와 대략적인 지역(도시 수준)</li>
+				</ul>
+				<p>
+					이 정보로 특정 개인을 알아보지 않으며, 이 사이트 운영자는 통계로 묶인 숫자만 봅니다. Google 애널리틱스 4는
+					방문자의 IP 주소를 기록하거나 저장하지 않습니다. 모인 정보는 Google 애널리틱스 설정에 따라 최대 14개월 동안
+					보관된 뒤 지워지며, 처리 과정에서 Google의 국외 서버(미국 등)로 전송될 수 있습니다.
+				</p>
+				<p>
+					수집을 원하지 않으시면 브라우저에서 쿠키를 막거나 <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener"
+						>Google 애널리틱스 차단 브라우저 부가기능</a
+					>을 설치하시면 됩니다. Google이 이 정보를 어떻게 쓰는지는
+					<a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google 파트너 사이트 정책</a>과
+					<a href="https://policies.google.com/privacy" rel="noopener">Google 개인정보처리방침</a>에서 확인하실 수 있습니다.
+				</p>
+			</>
+		) : (
+			<p>이 사이트는 현재 별도의 방문 통계 도구를 쓰지 않습니다. 쓰게 되면 이 문서에 먼저 적겠습니다.</p>
+		)
+	}
 
 	<h2>문의와 변경</h2>
 	<p>
