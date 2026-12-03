@@ -2,6 +2,7 @@
 // 글 카드 목록(홈, 글 목록, 태그 페이지 공통): 제목, 설명, 작성일·읽는 시간·출처 수, 태그.
 import { type Post, postUrl, tagUrl } from '../lib/posts';
 import { readingMinutes } from '../lib/sources';
+import { getTopic, topicUrl } from '../lib/topics';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
@@ -18,6 +19,9 @@ const { posts } = Astro.props;
 		<ul class="post-list">
 			{posts.map((post) => (
 				<li class="post-card">
+					<a class="post-topic" href={topicUrl(post.data.topics[0])}>
+						{getTopic(post.data.topics[0]).name}
+					</a>
 					<a class="post-title" href={postUrl(post)}>
 						{post.data.title}
 					</a>
@@ -59,6 +63,17 @@ const { posts } = Astro.props;
 	}
 	.post-card:hover {
 		border-color: var(--accent);
+	}
+	.post-topic {
+		display: block;
+		margin-bottom: 0.2rem;
+		font-size: 0.78em;
+		font-weight: 700;
+		color: var(--accent);
+		text-decoration: none;
+	}
+	.post-topic:hover {
+		text-decoration: underline;
 	}
 	.post-title {
 		font-size: 1.2em;

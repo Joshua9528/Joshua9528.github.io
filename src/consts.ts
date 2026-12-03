@@ -1,13 +1,13 @@
 // 사이트 전체에서 쓰는 기본 정보.
 
 export const SITE_TITLE = '공학도의 전기차 노트';
-export const SITE_DESCRIPTION = '공학도가 전기차의 원리와 사용법을 출처와 함께 풀어 쓰는 노트';
+export const SITE_DESCRIPTION = '공학도가 배터리, 구동, 제어, 에너지 등 전기차에 쓰이는 기술을 원리부터 출처와 함께 풀어 쓰는 노트';
 export const SITE_LANG = 'ko';
 export const SITE_LOCALE = 'ko_KR';
 
 export const AUTHOR_NAME = '배터리 열관리를 연구하는 공학도';
 export const AUTHOR_BIO =
-	'배터리 열관리를 연구하는 공학도입니다. 전공인 배터리를 출발점 삼아 전기차 전반의 원리와 사용법을 공부하고, 전기차를 타거나 고르는 분들이 쓸 수 있는 정보로 옮겨 적습니다.';
+	'배터리 열관리를 연구하는 공학도입니다. 전공인 배터리를 출발점 삼아 구동, 제어, 에너지까지 전기차에 쓰이는 기술 전반을 공부하고, 전기차를 타거나 고르는 분들이 이해할 수 있는 말로 옮겨 적습니다.';
 
 /**
  * 애드센스 게시자 ID (예: 'ca-pub-1234567890123456').

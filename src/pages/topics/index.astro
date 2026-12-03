@@ -1,0 +1,30 @@
+---
+import TopicGrid from '../../components/TopicGrid.astro';
+import { SITE_TITLE } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { getSortedPosts } from '../../lib/posts';
+import { TOPICS } from '../../lib/topics';
+
+const posts = await getSortedPosts();
+---
+
+<Base
+	title="주제"
+	description={`${SITE_TITLE}가 다루는 전기차 기술 분야 ${TOPICS.length}가지: 배터리, 구동, 전력전자, 제어, 에너지와 효율, 열관리, 충전, 플랫폼과 소프트웨어, 그리고 차량 선택과 제도.`}
+	wide
+>
+	<h1>주제</h1>
+	<p class="page-intro">
+		전기차에 쓰이는 기술을 분야별로 나눴습니다. 배터리에서 나온 에너지가 전력전자를 거쳐 모터를 돌리고, 제어기가 이
+		흐름을 지휘하며, 열관리가 모든 부품을 알맞은 온도로 지킵니다. 각 분야의 글이 쌓이면 이 지도를 따라 전기차 한
+		대가 움직이는 원리를 끝까지 따라갈 수 있게 하는 것이 목표입니다.
+	</p>
+	<TopicGrid posts={posts} detailed headingLevel="h2" />
+</Base>
+
+<style>
+	.page-intro {
+		max-width: var(--content);
+		margin-bottom: 2rem;
+	}
+</style>
