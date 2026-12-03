@@ -1,0 +1,33 @@
+---
+import PostList from '../../components/PostList.astro';
+import { SITE_TITLE } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { countTags, getSortedPosts, tagUrl } from '../../lib/posts';
+
+const posts = await getSortedPosts();
+const tags = countTags(posts);
+---
+
+<Base title="글 목록" description={`${SITE_TITLE}의 모든 글을 최신순으로 모았습니다.`}>
+	<h1>글 목록</h1>
+	{
+		tags.length > 0 && (
+			<p class="tag-filter">
+				{tags.map(({ tag, count }) => (
+					<a class="tag" href={tagUrl(tag)}>
+						#{tag} ({count})
+					</a>
+				))}
+			</p>
+		)
+	}
+	<PostList posts={posts} />
+</Base>
+
+<style>
+	.tag-filter {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+</style>

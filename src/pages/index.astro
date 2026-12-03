@@ -1,0 +1,39 @@
+---
+import PostList from '../components/PostList.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Base from '../layouts/Base.astro';
+import { getSortedPosts } from '../lib/posts';
+
+const LATEST_COUNT = 5;
+const posts = await getSortedPosts();
+const latest = posts.slice(0, LATEST_COUNT);
+---
+
+<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="hero">
+		<h1>{SITE_TITLE}</h1>
+		<p>
+			배터리 열관리를 연구하는 공학도가 전기차 배터리를 오래, 안전하게 쓰는 방법을 정리합니다. 충전 습관, 겨울철
+			주행거리, 배터리 수명처럼 전기차를 타며 실제로 궁금해지는 질문을 출처와 함께 풀어 씁니다.
+		</p>
+	</section>
+
+	<h2>최신 글</h2>
+	<PostList posts={latest} />
+	{posts.length > LATEST_COUNT && <p class="more"><a href="/blog/">모든 글 보기</a></p>}
+</Base>
+
+<style>
+	.hero {
+		margin-bottom: 2.5rem;
+	}
+	.hero p {
+		color: var(--text-muted);
+	}
+	h2 {
+		margin-top: 0;
+	}
+	.more {
+		margin-top: 1.5rem;
+	}
+</style>

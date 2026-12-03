@@ -1,0 +1,36 @@
+---
+import { AUTHOR_BIO, AUTHOR_NAME } from '../consts';
+---
+
+<aside class="author-box" aria-label="글쓴이 소개">
+	<p class="author-name">글쓴이: {AUTHOR_NAME}</p>
+	<p class="author-bio">{AUTHOR_BIO}</p>
+	<p class="author-links">
+		<a href="/about/">소개</a> · <a href="/ad-policy/">광고·제휴 정책</a>
+	</p>
+</aside>
+
+<style>
+	.author-box {
+		margin: 3rem 0 1rem;
+		padding: 1.25rem 1.5rem;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		background: var(--surface);
+	}
+	.author-box p {
+		margin: 0;
+	}
+	.author-name {
+		font-weight: 700;
+		color: var(--text-strong);
+	}
+	.author-bio {
+		margin-top: 0.4rem !important;
+		font-size: 0.95em;
+	}
+	.author-links {
+		margin-top: 0.6rem !important;
+		font-size: 0.85em;
+	}
+</style>

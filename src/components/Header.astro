@@ -1,0 +1,50 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header>
+	<nav>
+		<a class="site-title" href="/">{SITE_TITLE}</a>
+		<div class="links">
+			<HeaderLink href="/blog/">글 목록</HeaderLink>
+			<HeaderLink href="/tags/">태그</HeaderLink>
+			<HeaderLink href="/about/">소개</HeaderLink>
+		</div>
+	</nav>
+</header>
+
+<style>
+	header {
+		padding: 0 1rem;
+		background: var(--bg);
+		border-bottom: 1px solid var(--border);
+	}
+	nav {
+		max-width: var(--content-wide);
+		margin: 0 auto;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0 1rem;
+	}
+	.site-title {
+		padding: 0.9rem 0;
+		font-weight: 800;
+		color: var(--text-strong);
+		text-decoration: none;
+	}
+	.links {
+		display: flex;
+		gap: 0.25rem;
+	}
+	@media (max-width: 480px) {
+		.site-title {
+			padding-bottom: 0;
+		}
+		.links {
+			margin-left: -0.5rem;
+		}
+	}
+</style>
