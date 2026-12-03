@@ -1,5 +1,7 @@
 ---
+// 글 카드 목록(홈, 글 목록, 태그 페이지 공통): 제목, 설명, 작성일·읽는 시간·출처 수, 태그.
 import { type Post, postUrl, tagUrl } from '../lib/posts';
+import { readingMinutes } from '../lib/sources';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
@@ -15,19 +17,25 @@ const { posts } = Astro.props;
 	) : (
 		<ul class="post-list">
 			{posts.map((post) => (
-				<li>
+				<li class="post-card">
 					<a class="post-title" href={postUrl(post)}>
 						{post.data.title}
 					</a>
 					<p class="post-desc">{post.data.description}</p>
 					<p class="post-meta">
 						<FormattedDate date={post.data.pubDate} />
-						{post.data.tags.map((tag) => (
-							<a class="tag" href={tagUrl(tag)}>
-								#{tag}
-							</a>
-						))}
+						<span>읽는 시간 약 {readingMinutes(post.body ?? '')}분</span>
+						{post.data.sources.length > 0 && <span>출처 {post.data.sources.length}건</span>}
 					</p>
+					{post.data.tags.length > 0 && (
+						<p class="post-tags">
+							{post.data.tags.map((tag) => (
+								<a class="tag" href={tagUrl(tag)}>
+									#{tag}
+								</a>
+							))}
+						</p>
+					)}
 				</li>
 			))}
 		</ul>
@@ -39,14 +47,23 @@ const { posts } = Astro.props;
 		list-style: none;
 		margin: 0;
 		padding: 0;
+		display: grid;
+		gap: 1rem;
 	}
-	.post-list li {
-		padding: 1.5rem 0;
-		border-bottom: 1px solid var(--border);
+	.post-card {
+		margin: 0;
+		padding: 1.2rem 1.4rem;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		transition: border-color 0.15s;
+	}
+	.post-card:hover {
+		border-color: var(--accent);
 	}
 	.post-title {
-		font-size: 1.25em;
+		font-size: 1.2em;
 		font-weight: 700;
+		line-height: 1.45;
 		color: var(--text-strong);
 		text-decoration: none;
 	}
@@ -54,17 +71,30 @@ const { posts } = Astro.props;
 		color: var(--accent);
 	}
 	.post-desc {
-		margin: 0.4rem 0;
+		margin: 0.4rem 0 0.6rem;
+		font-size: 0.95em;
 	}
 	.post-meta {
 		margin: 0;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.25rem 0.75rem;
-		font-size: 0.85em;
+		gap: 0 0.9rem;
+		font-size: 0.82em;
 		color: var(--text-muted);
+	}
+	.post-tags {
+		margin: 0.6rem 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		font-size: 0.9em;
 	}
 	.empty {
 		color: var(--text-muted);
+	}
+	@media (max-width: 480px) {
+		.post-card {
+			padding: 1rem 1.1rem;
+		}
 	}
 </style>

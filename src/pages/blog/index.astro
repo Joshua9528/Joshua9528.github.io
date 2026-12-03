@@ -10,6 +10,7 @@ const tags = countTags(posts);
 
 <Base title="글 목록" description={`${SITE_TITLE}의 모든 글을 최신순으로 모았습니다.`}>
 	<h1>글 목록</h1>
+	<p class="page-intro">모든 글을 최신순으로 모았습니다. 글 {posts.length}편, 인용한 출처 {posts.reduce((n, p) => n + p.data.sources.length, 0)}건.</p>
 	{
 		tags.length > 0 && (
 			<p class="tag-filter">
@@ -26,6 +27,7 @@ const tags = countTags(posts);
 
 <style>
 	.tag-filter {
+		margin-bottom: 1.5rem;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.4rem;
