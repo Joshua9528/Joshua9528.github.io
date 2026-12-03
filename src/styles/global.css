@@ -214,3 +214,26 @@ hr {
 		font-size: 1.3rem;
 	}
 }
+
+/* 글 속 그림(인라인 SVG). 색은 위 변수를 따라 다크 모드에서도 바뀐다. */
+.post-figure {
+	margin: 2rem 0;
+	padding: 1.25rem 1rem 1rem;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+}
+
+.post-figure svg {
+	display: block;
+	max-width: 480px;
+	margin: 0 auto;
+}
+
+.post-figure figcaption {
+	margin-top: 0.75rem;
+	color: var(--text-muted);
+	font-size: 0.875rem;
+	line-height: 1.6;
+	text-align: center;
+}
