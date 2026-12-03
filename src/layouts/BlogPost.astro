@@ -1,17 +1,26 @@
 ---
-// 글 상세 페이지 틀: 제목, 작성일·수정일, 태그, 광고 자리(위·아래), 본문, 출처 목록, 글쓴이 소개.
+// 글 상세 페이지 틀(연구 노트형).
+// 넓은 화면: 왼쪽에 고정 목차와 '이 글의 근거', 오른쪽에 본문.
+// 본문 열: 제목, 태그, 글쓴이 줄(작성·수정일, 읽는 시간), 출처 유형 요약, 광고(위), 3줄 요약, 접이식 목차(좁은 화면), 본문, 출처, 광고(아래), 글쓴이 소개.
 import { Image } from 'astro:assets';
+import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import AdSlot from '../components/AdSlot.astro';
 import AuthorBox from '../components/AuthorBox.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import PostToc from '../components/PostToc.astro';
+import SourceBreakdown from '../components/SourceBreakdown.astro';
 import { AUTHOR_NAME, SITE_TITLE } from '../consts';
 import { tagUrl } from '../lib/posts';
 import Base from './Base.astro';
 
-type Props = CollectionEntry<'blog'>['data'];
+type Props = CollectionEntry<'blog'>['data'] & {
+	headings: MarkdownHeading[];
+	readingMinutes: number;
+};
 
-const { title, description, pubDate, updatedDate, heroImage, tags, sources } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, tags, summary, sources, headings, readingMinutes } =
+	Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const jsonLd = {
@@ -40,93 +49,221 @@ const jsonLd = {
 	modifiedTime={updatedDate}
 	tags={tags}
 	jsonLd={jsonLd}
+	wide
 >
-	<article>
-		<header class="post-header">
-			<h1>{title}</h1>
-			<p class="post-dates">
-				<span>작성 <FormattedDate date={pubDate} /></span>
+	<article class="post">
+		<aside class="rail">
+			<div class="rail-inner">
+				<PostToc headings={headings} sourcesCount={sources.length} variant="rail" />
+				<SourceBreakdown sources={sources} variant="rail" />
+			</div>
+		</aside>
+
+		<div class="post-main">
+			<header class="post-header">
+				<h1>{title}</h1>
 				{
-					updatedDate && (
-						<span>
-							수정 <FormattedDate date={updatedDate} />
-						</span>
+					tags.length > 0 && (
+						<p class="post-tags">
+							{tags.map((tag) => (
+								<a class="tag" href={tagUrl(tag)}>
+									#{tag}
+								</a>
+							))}
+						</p>
 					)
 				}
-			</p>
+				<div class="byline">
+					<span class="avatar" aria-hidden="true">EV</span>
+					<div>
+						<a class="byline-name" href="/about/">{AUTHOR_NAME}</a>
+						<p class="byline-meta">
+							<span>작성 <FormattedDate date={pubDate} /></span>
+							{
+								updatedDate && (
+									<span>
+										최종 수정 <FormattedDate date={updatedDate} />
+									</span>
+								)
+							}
+							<span>읽는 시간 약 {readingMinutes}분</span>
+						</p>
+					</div>
+				</div>
+				<SourceBreakdown sources={sources} variant="chips" />
+			</header>
+
+			{heroImage && <Image class="hero" width={1440} height={720} src={heroImage} alt="" />}
+
+			<AdSlot name="postTop" />
+
 			{
-				tags.length > 0 && (
-					<p class="post-tags">
-						{tags.map((tag) => (
-							<a class="tag" href={tagUrl(tag)}>
-								#{tag}
-							</a>
-						))}
-					</p>
+				summary.length > 0 && (
+					<section class="key-summary" aria-labelledby="summary-title">
+						<h2 id="summary-title">{summary.length}줄 요약</h2>
+						<ul>
+							{summary.map((line) => (
+								<li>{line}</li>
+							))}
+						</ul>
+					</section>
 				)
 			}
-		</header>
 
-		{heroImage && <Image class="hero" width={1440} height={720} src={heroImage} alt="" />}
+			<div class="toc-mobile">
+				<PostToc headings={headings} sourcesCount={sources.length} variant="inline" />
+			</div>
 
-		<AdSlot name="postTop" />
+			<div class="post-body">
+				<slot />
+			</div>
 
-		<div class="post-body">
-			<slot />
+			{
+				sources.length > 0 && (
+					<section class="sources" aria-labelledby="sources-title">
+						<h2 id="sources-title">출처</h2>
+						<ol>
+							{sources.map((source) => (
+								<li>
+									{source.type && <span class="source-type">{source.type}</span>}
+									<a href={source.url} rel="noopener" target="_blank">
+										{source.title}
+									</a>
+									<span class="publisher"> · {source.publisher}</span>
+								</li>
+							))}
+						</ol>
+					</section>
+				)
+			}
+
+			<AdSlot name="postBottom" />
+
+			<AuthorBox />
 		</div>
-
-		{
-			sources.length > 0 && (
-				<section class="sources" aria-labelledby="sources-title">
-					<h2 id="sources-title">출처</h2>
-					<ol>
-						{sources.map((source) => (
-							<li>
-								<a href={source.url} rel="noopener" target="_blank">
-									{source.title}
-								</a>
-								<span class="publisher"> · {source.publisher}</span>
-							</li>
-						))}
-					</ol>
-				</section>
-			)
-		}
-
-		<AdSlot name="postBottom" />
-
-		<AuthorBox />
 	</article>
 </Base>
 
 <style>
+	.post {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.rail {
+		display: none;
+	}
+	@media (min-width: 1024px) {
+		.post {
+			grid-template-columns: 200px minmax(0, var(--content));
+			gap: 0 2.5rem;
+			justify-content: center;
+		}
+		.rail {
+			display: block;
+		}
+		.rail-inner {
+			position: sticky;
+			top: 1.5rem;
+			max-height: calc(100vh - 3rem);
+			overflow-y: auto;
+			padding-top: 0.4rem;
+		}
+		.toc-mobile {
+			display: none;
+		}
+	}
+
 	.post-header {
 		margin-bottom: 2rem;
 		padding-bottom: 1.25rem;
 		border-bottom: 1px solid var(--border);
 	}
 	.post-header h1 {
-		margin-bottom: 0.5rem;
+		margin-bottom: 0.7rem;
 	}
-	.post-dates {
+	.post-tags {
 		margin: 0;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 1rem;
-		font-size: 0.9em;
-		color: var(--text-muted);
+		gap: 0.4rem;
 	}
-	.post-tags {
-		margin: 0.6rem 0 0;
+	.byline {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		margin-top: 1rem;
+		line-height: 1.5;
+	}
+	.avatar {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		background: var(--accent-soft);
+		color: var(--accent);
+		font-size: 0.78rem;
+		font-weight: 800;
+	}
+	.byline-name {
+		font-size: 0.92rem;
+		font-weight: 700;
+		color: var(--text-strong);
+		text-decoration: none;
+	}
+	.byline-name:hover {
+		text-decoration: underline;
+	}
+	.byline-meta {
+		margin: 0;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.4rem;
+		gap: 0 0.9rem;
+		font-size: 0.85rem;
+		color: var(--text-muted);
 	}
 	.hero {
 		display: block;
 		width: 100%;
 		margin-bottom: 2rem;
 	}
+
+	.key-summary {
+		margin: 0 0 2rem;
+		padding: 1.1rem 1.3rem;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		background: var(--surface);
+	}
+	.key-summary h2 {
+		margin: 0 0 0.5rem;
+		font-size: 0.95rem;
+		color: var(--accent);
+	}
+	.key-summary ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.key-summary li {
+		position: relative;
+		padding-left: 1.5em;
+		font-size: 0.95em;
+	}
+	/* 체크 표시 */
+	.key-summary li::before {
+		content: '';
+		position: absolute;
+		left: 0.2em;
+		top: 0.62em;
+		width: 0.5em;
+		height: 0.28em;
+		border-left: 2px solid var(--accent);
+		border-bottom: 2px solid var(--accent);
+		transform: rotate(-45deg);
+	}
+
 	.sources {
 		margin-top: 3rem;
 		padding-top: 1rem;
@@ -136,6 +273,14 @@ const jsonLd = {
 	.sources h2 {
 		margin-top: 0;
 		font-size: 1.1rem;
+	}
+	.source-type {
+		display: inline-block;
+		min-width: 5.6em;
+		margin-right: 0.3em;
+		font-size: 0.8em;
+		font-weight: 600;
+		color: var(--accent);
 	}
 	.publisher {
 		color: var(--text-muted);

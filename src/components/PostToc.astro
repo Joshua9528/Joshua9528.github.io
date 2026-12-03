@@ -1,0 +1,142 @@
+---
+// 글 목차. 넓은 화면에서는 왼쪽에 고정되고(읽는 위치를 강조), 좁은 화면에서는 본문 위의 접이식 목록이 된다.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+	sourcesCount: number;
+	variant: 'rail' | 'inline';
+}
+
+const { headings, sourcesCount, variant } = Astro.props;
+const items = headings.filter((h) => h.depth === 2);
+---
+
+{
+	items.length > 0 &&
+		(variant === 'rail' ? (
+			<nav class="toc" aria-label="목차">
+				<p class="toc-title">목차</p>
+				<ol>
+					{items.map((h) => (
+						<li>
+							<a href={`#${h.slug}`} data-toc-link={h.slug}>
+								{h.text}
+							</a>
+						</li>
+					))}
+					{sourcesCount > 0 && (
+						<li>
+							<a href="#sources-title" data-toc-link="sources-title">
+								출처 {sourcesCount}건
+							</a>
+						</li>
+					)}
+				</ol>
+			</nav>
+		) : (
+			<details class="toc-inline">
+				<summary>목차 ({items.length})</summary>
+				<ol>
+					{items.map((h) => (
+						<li>
+							<a href={`#${h.slug}`}>{h.text}</a>
+						</li>
+					))}
+					{sourcesCount > 0 && (
+						<li>
+							<a href="#sources-title">출처 {sourcesCount}건</a>
+						</li>
+					)}
+				</ol>
+			</details>
+		))
+}
+
+<style>
+	.toc {
+		font-size: 0.82rem;
+		line-height: 1.5;
+	}
+	.toc-title {
+		margin: 0 0 0.5rem;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		color: var(--text-muted);
+	}
+	.toc ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-left: 2px solid var(--border);
+	}
+	.toc li {
+		margin: 0;
+	}
+	.toc a {
+		display: block;
+		margin-left: -2px;
+		padding: 0.3rem 0.8rem;
+		border-left: 2px solid transparent;
+		color: var(--text-muted);
+		text-decoration: none;
+	}
+	.toc a:hover {
+		color: var(--text-strong);
+	}
+	.toc a.active {
+		border-left-color: var(--accent);
+		color: var(--accent);
+		font-weight: 600;
+	}
+
+	.toc-inline {
+		margin: 0 0 2rem;
+		padding: 0.7rem 1.1rem;
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		font-size: 0.92em;
+	}
+	.toc-inline summary {
+		cursor: pointer;
+		font-weight: 700;
+		color: var(--text-strong);
+	}
+	.toc-inline ol {
+		margin: 0.6rem 0 0.2rem;
+	}
+	.toc-inline a {
+		color: var(--text);
+		text-decoration: none;
+	}
+	.toc-inline a:hover {
+		color: var(--accent);
+	}
+</style>
+
+<script>
+	// 지금 읽고 있는 절을 목차에서 강조한다. 화면 위쪽 30% 안에 들어온 마지막 제목을 현재 절로 본다.
+	function setupToc() {
+		const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+		if (links.length === 0) return;
+		const targets = links
+			.map((link) => document.getElementById(link.dataset.tocLink ?? ''))
+			.filter((el): el is HTMLElement => el !== null);
+
+		const update = () => {
+			const line = window.innerHeight * 0.3;
+			let current = targets[0]?.id;
+			for (const el of targets) {
+				if (el.getBoundingClientRect().top <= line) current = el.id;
+			}
+			for (const link of links) {
+				link.classList.toggle('active', link.dataset.tocLink === current);
+			}
+		};
+		update();
+		window.addEventListener('scroll', update, { passive: true });
+		window.addEventListener('resize', update);
+	}
+	setupToc();
+</script>
