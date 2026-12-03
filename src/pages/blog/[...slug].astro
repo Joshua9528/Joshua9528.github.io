@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 import { getSortedPosts, type Post } from '../../lib/posts';
+import { readingMinutes } from '../../lib/sources';
 
 export async function getStaticPaths() {
 	const posts = await getSortedPosts();
@@ -14,9 +15,10 @@ export async function getStaticPaths() {
 type Props = Post;
 
 const post = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const minutes = readingMinutes(post.body ?? '');
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} headings={headings} readingMinutes={minutes}>
 	<Content />
 </BlogPost>

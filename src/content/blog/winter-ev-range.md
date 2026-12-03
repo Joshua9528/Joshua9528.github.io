@@ -3,22 +3,26 @@ title: "전기차 겨울철 배터리 관리법: 예열, 열선, 충전 전 컨�
 description: 영하권에서 전기차 주행거리는 평균 22~31% 줄어듭니다. 난방과 배터리 온도가 각각 얼마나 영향을 주는지, 출발 전 예열과 충전 전 배터리 컨디셔닝으로 무엇을 줄일 수 있는지 정리했습니다.
 pubDate: 2026-12-03
 tags: [겨울철 주행거리, 배터리 열관리, 히트펌프, 충전]
+summary:
+  - 0°C에서 평균 22%, 영하 7°C에서 31%의 주행거리가 줄어듭니다.
+  - 줄어드는 몫의 약 3분의 2는 배터리가 아니라 실내 난방이 차지합니다.
+  - 충전 중 예열, 열선 우선, 급속충전 전 컨디셔닝 순으로 효과가 큽니다.
 sources:
-  - { title: "Winter EV Range Loss", url: "https://www.recurrentauto.com/research/winter-ev-range-loss", publisher: "Recurrent (2026)" }
-  - { title: "Fuel Economy in Cold Weather", url: "https://fueleconomy.gov/feg/coldweather.shtml", publisher: "미국 에너지부·환경보호청 fueleconomy.gov" }
-  - { title: "Cold Weather Reduces Electric Vehicle Range", url: "https://newsroom.aaa.com/2019/02/cold-weather-reduces-electric-vehicle-range/", publisher: "미국자동차협회 AAA (2019)" }
-  - { title: "Impact of Cold Ambient Temperature and Extreme Conditions on Electric Vehicles", url: "https://www.energy.gov/sites/default/files/2024-10/Impact_of_Cold_Ambient_Temperature_on_BEV_Performance_v15_TechEditFinal_12Sep2024__0.pdf", publisher: "미국 에너지부·아르곤 국립연구소 (2024)" }
-  - { title: "Advances and future prospects of low-temperature electrolytes for lithium-ion batteries", url: "https://pubs.rsc.org/en/content/articlehtml/2025/eb/d5eb00013k", publisher: "Shanbedi 외, EES Batteries (영국왕립화학회, 2025)" }
-  - { title: "Range Extension Opportunities While Heating a Battery Electric Vehicle", url: "https://www.nrel.gov/docs/fy18osti/70769.pdf", publisher: "Meyer 외, SAE Technical Paper 2018-01-0066 (미국 국립재생에너지연구소, 2018)" }
-  - { title: "Study: How Much Heat Pumps Boost EV Range", url: "https://recurrentauto.com/research/heat-pumps", publisher: "Recurrent (2024)" }
-  - { title: "Cold Weather Best Practices (Cybertruck 취급설명서)", url: "https://tesla.com/ownersmanual/cybertruck/en_us/GUID-F907200E-A619-4A95-A0CF-94E0D03BEBEF.html", publisher: "테슬라" }
-  - { title: "전기차(EV) 특화 기능 사용하기 (아이오닉 5 취급설명서)", url: "https://ownersmanual.hyundai.com/full_webhelp/ME/2025/ko_KR/id225JFA0005H.html", publisher: "현대자동차" }
-  - { title: "겨울철 전기차 주행거리 관리 (HMG 저널)", url: "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000044655", publisher: "현대자동차그룹 (2022)" }
-  - { title: "400km 달리던 내 차, 영하 7도엔 276km…겨울 전기차의 비밀", url: "https://www.tech42.co.kr/?p=124245", publisher: "테크42 (2026)" }
-  - { title: "겨울철 전기차 주행거리 관련 기사", url: "https://isplus.com/article/view/isp202212260003", publisher: "일간스포츠 (2022)" }
-  - { title: "'Electric Car Pride' Shrinks in Cold Wave", url: "https://www.asiae.co.kr/en/article/2022122909414809961", publisher: "아시아경제 (2022)" }
-  - { title: "Slik taklet elbilene vinterværet (El Prix 2025)", url: "https://www.naf.no/elbil/elprix-nytt/elprix-vinter-2025-rekkevidde", publisher: "노르웨이 자동차협회 NAF (2025)" }
-  - { title: "How do EVs Perform at -32°C?", url: "https://www.fia.com/news/how-do-evs-perform-32degc-24-models-face-ultimate-winter-test", publisher: "국제자동차연맹 FIA (2026)" }
+  - { title: "Winter EV Range Loss", url: "https://www.recurrentauto.com/research/winter-ev-range-loss", publisher: "Recurrent (2026)", type: "운행 데이터" }
+  - { title: "Fuel Economy in Cold Weather", url: "https://fueleconomy.gov/feg/coldweather.shtml", publisher: "미국 에너지부·환경보호청 fueleconomy.gov", type: "정부·연구소" }
+  - { title: "Cold Weather Reduces Electric Vehicle Range", url: "https://newsroom.aaa.com/2019/02/cold-weather-reduces-electric-vehicle-range/", publisher: "미국자동차협회 AAA (2019)", type: "시험기관" }
+  - { title: "Impact of Cold Ambient Temperature and Extreme Conditions on Electric Vehicles", url: "https://www.energy.gov/sites/default/files/2024-10/Impact_of_Cold_Ambient_Temperature_on_BEV_Performance_v15_TechEditFinal_12Sep2024__0.pdf", publisher: "미국 에너지부·아르곤 국립연구소 (2024)", type: "정부·연구소" }
+  - { title: "Advances and future prospects of low-temperature electrolytes for lithium-ion batteries", url: "https://pubs.rsc.org/en/content/articlehtml/2025/eb/d5eb00013k", publisher: "Shanbedi 외, EES Batteries (영국왕립화학회, 2025)", type: "논문" }
+  - { title: "Range Extension Opportunities While Heating a Battery Electric Vehicle", url: "https://www.nrel.gov/docs/fy18osti/70769.pdf", publisher: "Meyer 외, SAE Technical Paper 2018-01-0066 (미국 국립재생에너지연구소, 2018)", type: "논문" }
+  - { title: "Study: How Much Heat Pumps Boost EV Range", url: "https://recurrentauto.com/research/heat-pumps", publisher: "Recurrent (2024)", type: "운행 데이터" }
+  - { title: "Cold Weather Best Practices (Cybertruck 취급설명서)", url: "https://tesla.com/ownersmanual/cybertruck/en_us/GUID-F907200E-A619-4A95-A0CF-94E0D03BEBEF.html", publisher: "테슬라", type: "제조사" }
+  - { title: "전기차(EV) 특화 기능 사용하기 (아이오닉 5 취급설명서)", url: "https://ownersmanual.hyundai.com/full_webhelp/ME/2025/ko_KR/id225JFA0005H.html", publisher: "현대자동차", type: "제조사" }
+  - { title: "겨울철 전기차 주행거리 관리 (HMG 저널)", url: "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000044655", publisher: "현대자동차그룹 (2022)", type: "제조사" }
+  - { title: "400km 달리던 내 차, 영하 7도엔 276km…겨울 전기차의 비밀", url: "https://www.tech42.co.kr/?p=124245", publisher: "테크42 (2026)", type: "언론" }
+  - { title: "겨울철 전기차 주행거리 관련 기사", url: "https://isplus.com/article/view/isp202212260003", publisher: "일간스포츠 (2022)", type: "언론" }
+  - { title: "'Electric Car Pride' Shrinks in Cold Wave", url: "https://www.asiae.co.kr/en/article/2022122909414809961", publisher: "아시아경제 (2022)", type: "언론" }
+  - { title: "Slik taklet elbilene vinterværet (El Prix 2025)", url: "https://www.naf.no/elbil/elprix-nytt/elprix-vinter-2025-rekkevidde", publisher: "노르웨이 자동차협회 NAF (2025)", type: "시험기관" }
+  - { title: "How do EVs Perform at -32°C?", url: "https://www.fia.com/news/how-do-evs-perform-32degc-24-models-face-ultimate-winter-test", publisher: "국제자동차연맹 FIA (2026)", type: "시험기관" }
 ---
 
 2022년 겨울 한 일간지가 만난 전기차 차주는 봄가을보다 주행거리가 100km 넘게 줄어 지방에 내려가기가 겁난다고 말했습니다. 같은 기사에는 구매 상담 중 겨울 주행거리가 300km에서 260km로 준다는 설명을 듣고 구매를 접은 30대 소비자도 나옵니다. 2021년 말 신차 구매자 729명 조사에서는 20%가 겨울 주행거리 감소를 전기차의 가장 큰 단점으로 꼽았습니다.

@@ -1,0 +1,105 @@
+---
+// '이 글의 근거': 출처를 유형별로 세어 보여 준다. rail은 막대 그래프, chips는 제목 아래 한 줄 요약.
+import { countSourceTypes, type SourceType } from '../lib/sources';
+
+interface Props {
+	sources: { type?: SourceType }[];
+	variant: 'rail' | 'chips';
+}
+
+const { sources, variant } = Astro.props;
+const rows = countSourceTypes(sources);
+const max = Math.max(1, ...rows.map((r) => r.count));
+---
+
+{
+	rows.length > 0 &&
+		(variant === 'rail' ? (
+			<section class="breakdown" aria-label="이 글의 근거">
+				<p class="breakdown-title">이 글의 근거</p>
+				<dl>
+					{rows.map(({ type, count }) => (
+						<div>
+							<dt>{type}</dt>
+							<dd>
+								<span class="bar" style={`--w:${(count / max) * 100}%`} aria-hidden="true" />
+								<span class="num">{count}</span>
+							</dd>
+						</div>
+					))}
+				</dl>
+			</section>
+		) : (
+			<p class="chips" aria-label="출처 유형별 개수">
+				{rows.map(({ type, count }) => (
+					<span>
+						{type} <b>{count}</b>
+					</span>
+				))}
+			</p>
+		))
+}
+
+<style>
+	.breakdown {
+		margin-top: 1.8rem;
+		font-size: 0.82rem;
+	}
+	.breakdown-title {
+		margin: 0 0 0.5rem;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		color: var(--text-muted);
+	}
+	.breakdown dl {
+		margin: 0;
+	}
+	.breakdown div {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.15rem 0;
+	}
+	.breakdown dt {
+		width: 5.5em;
+		flex: none;
+	}
+	.breakdown dd {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0;
+	}
+	.bar {
+		flex: 1;
+		height: 6px;
+		border-radius: 3px;
+		background: linear-gradient(var(--accent), var(--accent)) no-repeat left / var(--w) 100%, var(--border);
+	}
+	.num {
+		width: 1.4em;
+		text-align: right;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		color: var(--text-strong);
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin: 0.9rem 0 0;
+	}
+	.chips span {
+		padding: 0.05rem 0.5rem;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		font-size: 0.75rem;
+		color: var(--text-muted);
+	}
+	.chips b {
+		color: var(--text-strong);
+	}
+</style>

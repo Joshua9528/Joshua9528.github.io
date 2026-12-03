@@ -62,6 +62,15 @@ main {
 	margin: 0 auto;
 	padding: 2.5rem 1rem;
 }
+/* 글 페이지: 왼쪽 목차(200px) + 간격 + 본문(720px)이 머리글 너비(960px)에 맞는다. */
+main.wide {
+	max-width: calc(var(--content-wide) + 2rem);
+}
+
+/* 제목으로 건너뛸 때 화면 맨 위에 붙지 않게 */
+h2[id] {
+	scroll-margin-top: 1.25rem;
+}
 
 h1,
 h2,
