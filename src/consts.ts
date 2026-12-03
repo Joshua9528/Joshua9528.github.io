@@ -18,7 +18,7 @@ export const AUTHOR_BIO =
  */
 export const SITE_VERIFICATION = {
 	google: '2qfNPPoh5HVO3Iyznq3pIl-Ytd-fxBXg69rG6HhTfyU',
-	naver: '',
+	naver: 'be9c9f387d5eed485422e5247322c43e70015d4a',
 	bing: '',
 } as const;
 
