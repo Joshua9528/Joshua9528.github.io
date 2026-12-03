@@ -12,6 +12,7 @@ import PostToc from '../components/PostToc.astro';
 import SourceBreakdown from '../components/SourceBreakdown.astro';
 import { AUTHOR_NAME, SITE_TITLE } from '../consts';
 import { tagUrl } from '../lib/posts';
+import { getTopic, topicUrl } from '../lib/topics';
 import Base from './Base.astro';
 
 type Props = CollectionEntry<'blog'>['data'] & {
@@ -19,8 +20,9 @@ type Props = CollectionEntry<'blog'>['data'] & {
 	readingMinutes: number;
 };
 
-const { title, description, pubDate, updatedDate, heroImage, tags, summary, sources, headings, readingMinutes } =
+const { title, description, pubDate, updatedDate, heroImage, topics, tags, summary, sources, headings, readingMinutes } =
 	Astro.props;
+const topicList = topics.map(getTopic);
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const jsonLd = {
@@ -33,6 +35,7 @@ const jsonLd = {
 	inLanguage: 'ko-KR',
 	mainEntityOfPage: canonical,
 	url: canonical,
+	articleSection: topicList[0]?.name,
 	keywords: tags.join(', ') || undefined,
 	author: { '@type': 'Person', name: AUTHOR_NAME },
 	publisher: { '@type': 'Organization', name: SITE_TITLE },
@@ -61,6 +64,14 @@ const jsonLd = {
 
 		<div class="post-main">
 			<header class="post-header">
+				<p class="post-topics">
+					{topicList.map((t, i) => (
+						<>
+							{i > 0 && <span aria-hidden="true"> · </span>}
+							<a href={topicUrl(t.slug)}>{t.name}</a>
+						</>
+					))}
+				</p>
 				<h1>{title}</h1>
 				{
 					tags.length > 0 && (
@@ -180,6 +191,19 @@ const jsonLd = {
 	}
 	.post-header h1 {
 		margin-bottom: 0.7rem;
+	}
+	.post-topics {
+		margin: 0 0 0.5rem;
+		font-size: 0.82rem;
+		font-weight: 700;
+		color: var(--text-muted);
+	}
+	.post-topics a {
+		color: var(--accent);
+		text-decoration: none;
+	}
+	.post-topics a:hover {
+		text-decoration: underline;
 	}
 	.post-tags {
 		margin: 0;

@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { SOURCE_TYPES } from './lib/sources';
+import { TOPIC_SLUGS } from './lib/topics';
 
 const blog = defineCollection({
 	// 글 한 편 = src/content/blog/<영문-슬러그>.md 파일 하나. 파일 이름이 글 주소가 된다.
@@ -13,6 +14,8 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			// 주제(src/lib/topics.ts의 TOPIC_SLUGS). 1개 이상, 첫 번째가 대표 주제.
+			topics: z.array(z.enum(TOPIC_SLUGS)).min(1),
 			tags: z.array(z.string()).default([]),
 			// 글 맨 위 '3줄 요약' 상자. 한 줄에 한 문장, 2~4줄을 권한다. 비우면 상자를 그리지 않는다.
 			summary: z.array(z.string()).default([]),

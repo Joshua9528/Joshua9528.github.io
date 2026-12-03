@@ -1,0 +1,53 @@
+---
+// 주제별 글 목록. 글이 1편 이상 있는 주제만 페이지를 만든다(빈 페이지를 검색에 내보내지 않기 위해).
+import PostList from '../../components/PostList.astro';
+import { SITE_TITLE } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { getSortedPosts, type Post } from '../../lib/posts';
+import { postsInTopic, type Topic, TOPICS } from '../../lib/topics';
+
+export async function getStaticPaths() {
+	const posts = await getSortedPosts();
+	return TOPICS.map((topic) => ({ topic, posts: postsInTopic(topic.slug, posts) }))
+		.filter(({ posts }) => posts.length > 0)
+		.map(({ topic, posts }) => ({ params: { topic: topic.slug }, props: { topic, posts } }));
+}
+
+interface Props {
+	topic: Topic;
+	posts: Post[];
+}
+
+const { topic, posts } = Astro.props;
+---
+
+<Base title={topic.name} description={`${SITE_TITLE}의 ${topic.name} 글 ${posts.length}편. ${topic.intro}`}>
+	<p class="crumb"><a href="/topics/">주제</a> · {topic.group}</p>
+	<h1>{topic.name}</h1>
+	<p class="page-intro">{topic.intro}</p>
+	<p class="keywords" aria-label="세부 기술">
+		{topic.keywords.map((k) => <span>{k}</span>)}
+	</p>
+	<PostList posts={posts} />
+</Base>
+
+<style>
+	.crumb {
+		margin-bottom: 0.25rem;
+		font-size: 0.9em;
+		color: var(--text-muted);
+	}
+	.keywords {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin-bottom: 2rem;
+	}
+	.keywords span {
+		padding: 0 0.5rem;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		font-size: 0.78rem;
+		color: var(--text-muted);
+	}
+</style>
