@@ -6,7 +6,7 @@ import { countTags, getSortedPosts, tagUrl } from '../../lib/posts';
 const tags = countTags(await getSortedPosts());
 ---
 
-<Base title="태그" description={`${SITE_TITLE}의 글을 주제(태그)별로 모았습니다.`}>
+<Base noindex title="태그" description={`${SITE_TITLE}의 글을 주제(태그)별로 모았습니다.`}>
 	<h1>태그</h1>
 	{
 		tags.length === 0 ? (

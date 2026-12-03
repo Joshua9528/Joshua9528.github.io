@@ -20,7 +20,7 @@ interface Props {
 const { tag, posts } = Astro.props;
 ---
 
-<Base title={`#${tag}`} description={`${SITE_TITLE}에서 '${tag}' 주제로 쓴 글 ${posts.length}편입니다.`}>
+<Base noindex title={`#${tag}`} description={`${SITE_TITLE}에서 '${tag}' 주제로 쓴 글 ${posts.length}편입니다.`}>
 	<p class="crumb"><a href="/tags/">태그</a></p>
 	<h1>#{tag}</h1>
 	<PostList posts={posts} />

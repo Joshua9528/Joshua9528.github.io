@@ -12,6 +12,29 @@ const posts = await getSortedPosts();
 const latest = posts.slice(0, LATEST_COUNT);
 const sourceTotal = posts.reduce((n, p) => n + p.data.sources.length, 0);
 
+// 검색 엔진에 사이트 이름과 운영 주체를 알려 주는 구조화 데이터
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': `${Astro.site!.href}#website`,
+			name: SITE_TITLE,
+			url: Astro.site!.href,
+			description: SITE_DESCRIPTION,
+			inLanguage: 'ko-KR',
+			publisher: { '@id': `${Astro.site!.href}#org` },
+		},
+		{
+			'@type': 'Organization',
+			'@id': `${Astro.site!.href}#org`,
+			name: SITE_TITLE,
+			url: Astro.site!.href,
+			logo: new URL('/og/default.png', Astro.site).href,
+		},
+	],
+};
+
 const PRINCIPLES = [
 	'모든 수치와 공학적 설명에는 출처를 달고, 글마다 출처 유형을 공개합니다.',
 	'논문, 정부·연구기관, 제조사 자료를 먼저 찾고 언론은 보조로 씁니다.',
@@ -19,7 +42,7 @@ const PRINCIPLES = [
 ];
 ---
 
-<Base title={SITE_TITLE} description={SITE_DESCRIPTION} wide>
+<Base title={SITE_TITLE} description={SITE_DESCRIPTION} jsonLd={jsonLd} wide>
 	<section class="hero">
 		<div class="hero-main">
 			<p class="eyebrow">ENGINEERING NOTES ON ELECTRIC VEHICLES</p>
