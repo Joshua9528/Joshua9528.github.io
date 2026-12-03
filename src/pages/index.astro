@@ -5,6 +5,7 @@ import TopicGrid from '../components/TopicGrid.astro';
 import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Base from '../layouts/Base.astro';
 import { getSortedPosts } from '../lib/posts';
+import { TOPICS } from '../lib/topics';
 
 const LATEST_COUNT = 5;
 const posts = await getSortedPosts();
@@ -45,13 +46,17 @@ const PRINCIPLES = [
 		</aside>
 	</section>
 
-	<section aria-labelledby="topics-title">
-		<h2 id="topics-title" class="section-title">다루는 기술</h2>
-		<div class="topics-wrap">
+	<details class="topics-fold">
+		<summary>
+			<span class="fold-title">다루는 기술</span>
+			<span class="fold-names">{TOPICS.map((t) => t.name).join(' · ')}</span>
+			<span class="fold-hint" aria-hidden="true"></span>
+		</summary>
+		<div class="fold-body">
 			<TopicGrid posts={posts} />
 			<p class="more"><a href="/topics/">주제별 소개 보기</a></p>
 		</div>
-	</section>
+	</details>
 
 	<section aria-labelledby="latest-title" class="latest">
 		<h2 id="latest-title" class="section-title">최신 글</h2>
@@ -167,8 +172,60 @@ const PRINCIPLES = [
 		margin: 0 0 1rem;
 		font-size: 1.15rem;
 	}
-	.topics-wrap {
-		margin-bottom: 3rem;
+	/* 다루는 기술: 기본은 접힌 한 줄(분야 이름 나열), 누르면 카드가 펼쳐진다 */
+	.topics-fold {
+		margin-bottom: 2.5rem;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+	}
+	.topics-fold summary {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem 1rem;
+		padding: 0.85rem 1.2rem;
+		cursor: pointer;
+		list-style: none;
+	}
+	.topics-fold summary::-webkit-details-marker {
+		display: none;
+	}
+	.topics-fold summary:hover .fold-title {
+		color: var(--accent);
+	}
+	.fold-title {
+		flex: none;
+		font-weight: 700;
+		color: var(--text-strong);
+	}
+	.fold-names {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 0.85rem;
+		color: var(--text-muted);
+	}
+	.fold-hint {
+		flex: none;
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--accent);
+	}
+	.fold-hint::after {
+		content: '펼치기 ▾';
+	}
+	.topics-fold[open] .fold-hint::after {
+		content: '접기 ▴';
+	}
+	.topics-fold[open] .fold-names {
+		visibility: hidden;
+	}
+	.fold-body {
+		padding: 0.4rem 1.2rem 1.2rem;
+	}
+	.fold-body .more {
+		margin: 1rem 0 0;
 	}
 	.more {
 		margin-top: 1.5rem;
