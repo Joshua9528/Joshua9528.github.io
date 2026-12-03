@@ -1,7 +1,9 @@
 ---
 // 글 상세 페이지 틀(연구 노트형).
 // 넓은 화면: 왼쪽에 고정 목차와 '이 글의 근거', 오른쪽에 본문.
-// 본문 열: 제목, 태그, 글쓴이 줄(작성·수정일, 읽는 시간), 출처 유형 요약, 광고(위), 3줄 요약, 접이식 목차(좁은 화면), 본문, 출처, 광고(아래), 글쓴이 소개.
+// 본문 열: 제목, 태그, 글쓴이 줄(작성·수정일, 읽는 시간), 출처 유형 요약, 광고(위), 3줄 요약, 접이식 목차(좁은 화면), 본문,
+// 자주 묻는 질문, 출처, 광고(아래), 함께 읽을 글, 글쓴이 소개.
+// <head>에는 검색 엔진용 구조화 데이터(BlogPosting, BreadcrumbList, 질문이 있으면 FAQPage)를 넣는다.
 import { Image } from 'astro:assets';
 import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
@@ -9,6 +11,7 @@ import AdSlot from '../components/AdSlot.astro';
 import AuthorBox from '../components/AuthorBox.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import PostToc from '../components/PostToc.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
 import SourceBreakdown from '../components/SourceBreakdown.astro';
 import { AUTHOR_NAME, SITE_TITLE } from '../consts';
 import { tagUrl } from '../lib/posts';
@@ -16,37 +19,92 @@ import { getTopic, topicUrl } from '../lib/topics';
 import Base from './Base.astro';
 
 type Props = CollectionEntry<'blog'>['data'] & {
+	id: string;
 	headings: MarkdownHeading[];
 	readingMinutes: number;
 };
 
-const { title, description, pubDate, updatedDate, heroImage, topics, tags, summary, sources, headings, readingMinutes } =
-	Astro.props;
+const {
+	id,
+	title,
+	seoTitle,
+	description,
+	pubDate,
+	updatedDate,
+	heroImage,
+	topics,
+	tags,
+	summary,
+	faq,
+	sources,
+	headings,
+	readingMinutes,
+} = Astro.props;
 const topicList = topics.map(getTopic);
 
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = `/og/${id}.png`;
+const imageUrl = new URL(heroImage ? heroImage.src : ogImage, site).href;
+const mainTopic = topicList[0];
 const jsonLd = {
 	'@context': 'https://schema.org',
-	'@type': 'BlogPosting',
-	headline: title,
-	description,
-	datePublished: pubDate.toISOString(),
-	dateModified: (updatedDate ?? pubDate).toISOString(),
-	inLanguage: 'ko-KR',
-	mainEntityOfPage: canonical,
-	url: canonical,
-	articleSection: topicList[0]?.name,
-	keywords: tags.join(', ') || undefined,
-	author: { '@type': 'Person', name: AUTHOR_NAME },
-	publisher: { '@type': 'Organization', name: SITE_TITLE },
-	...(heroImage ? { image: new URL(heroImage.src, Astro.site).href } : {}),
+	'@graph': [
+		{
+			'@type': 'BlogPosting',
+			'@id': `${canonical}#article`,
+			headline: title,
+			description,
+			image: imageUrl,
+			datePublished: pubDate.toISOString(),
+			dateModified: (updatedDate ?? pubDate).toISOString(),
+			inLanguage: 'ko-KR',
+			mainEntityOfPage: canonical,
+			url: canonical,
+			articleSection: mainTopic?.name,
+			keywords: tags.join(', ') || undefined,
+			author: { '@type': 'Person', name: AUTHOR_NAME, url: new URL('/about/', site).href },
+			publisher: {
+				'@type': 'Organization',
+				name: SITE_TITLE,
+				url: site.href,
+				logo: { '@type': 'ImageObject', url: new URL('/og/default.png', site).href },
+			},
+			// 출처를 citation으로 밝혀 둔다.
+			citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
+		},
+		{
+			'@type': 'BreadcrumbList',
+			itemListElement: [
+				{ '@type': 'ListItem', position: 1, name: '홈', item: site.href },
+				...(mainTopic
+					? [{ '@type': 'ListItem', position: 2, name: mainTopic.name, item: new URL(topicUrl(mainTopic.slug), site).href }]
+					: []),
+				{ '@type': 'ListItem', position: mainTopic ? 3 : 2, name: title, item: canonical },
+			],
+		},
+		...(faq.length > 0
+			? [
+					{
+						'@type': 'FAQPage',
+						'@id': `${canonical}#faq`,
+						mainEntity: faq.map(({ q, a }) => ({
+							'@type': 'Question',
+							name: q,
+							acceptedAnswer: { '@type': 'Answer', text: a },
+						})),
+					},
+				]
+			: []),
+	],
 };
 ---
 
 <Base
-	title={title}
+	title={seoTitle ?? title}
 	description={description}
 	image={heroImage}
+	ogImage={ogImage}
 	type="article"
 	publishedTime={pubDate}
 	modifiedTime={updatedDate}
@@ -130,6 +188,20 @@ const jsonLd = {
 			</div>
 
 			{
+				faq.length > 0 && (
+					<section class="faq" aria-labelledby="faq-title">
+						<h2 id="faq-title">자주 묻는 질문</h2>
+						{faq.map(({ q, a }) => (
+							<details>
+								<summary>{q}</summary>
+								<p>{a}</p>
+							</details>
+						))}
+					</section>
+				)
+			}
+
+			{
 				sources.length > 0 && (
 					<section class="sources" aria-labelledby="sources-title">
 						<h2 id="sources-title">출처</h2>
@@ -149,6 +221,8 @@ const jsonLd = {
 			}
 
 			<AdSlot name="postBottom" />
+
+			<RelatedPosts currentId={id} topics={topics} />
 
 			<AuthorBox />
 		</div>
@@ -286,6 +360,26 @@ const jsonLd = {
 		border-left: 2px solid var(--accent);
 		border-bottom: 2px solid var(--accent);
 		transform: rotate(-45deg);
+	}
+
+	.faq {
+		margin-top: 3rem;
+	}
+	.faq h2 {
+		font-size: 1.25rem;
+	}
+	.faq details {
+		border-bottom: 1px solid var(--border);
+		padding: 0.15rem 0;
+	}
+	.faq summary {
+		cursor: pointer;
+		padding: 0.7rem 0;
+		font-weight: 700;
+		color: var(--text-strong);
+	}
+	.faq details p {
+		margin: 0 0 0.9rem;
 	}
 
 	.sources {

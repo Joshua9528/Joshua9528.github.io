@@ -1,0 +1,65 @@
+---
+// 글 끝 '함께 읽을 글': 주제가 많이 겹치는 글부터, 같으면 최신 글부터 최대 3편.
+// 겹치는 글이 모자라면 최신 글로 채운다. 다른 글이 없으면 아무것도 그리지 않는다.
+import { getSortedPosts, postUrl } from '../lib/posts';
+import { getTopic } from '../lib/topics';
+
+interface Props {
+	currentId: string;
+	topics: string[];
+}
+
+const LIMIT = 3;
+const { currentId, topics } = Astro.props;
+const others = (await getSortedPosts()).filter((p) => p.id !== currentId);
+const overlap = (t: readonly string[]) => t.filter((x) => topics.includes(x)).length;
+const related = others
+	.map((post, order) => ({ post, score: overlap(post.data.topics), order }))
+	.sort((a, b) => b.score - a.score || a.order - b.order)
+	.slice(0, LIMIT)
+	.map(({ post }) => post);
+---
+
+{
+	related.length > 0 && (
+		<nav class="related" aria-labelledby="related-title">
+			<h2 id="related-title">함께 읽을 글</h2>
+			<ul>
+				{related.map((post) => (
+					<li>
+						<span class="related-topic">{getTopic(post.data.topics[0]).name}</span>
+						<a href={postUrl(post)}>{post.data.title}</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	)
+}
+
+<style>
+	.related {
+		margin-top: 3rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--border);
+	}
+	.related h2 {
+		margin-top: 0;
+		font-size: 1.1rem;
+	}
+	.related ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.related li {
+		padding: 0.45rem 0;
+	}
+	.related-topic {
+		display: inline-block;
+		min-width: 5.6em;
+		margin-right: 0.3em;
+		font-size: 0.8em;
+		font-weight: 600;
+		color: var(--accent);
+	}
+</style>

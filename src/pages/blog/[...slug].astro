@@ -19,6 +19,6 @@ const { Content, headings } = await render(post);
 const minutes = readingMinutes(post.body ?? '');
 ---
 
-<BlogPost {...post.data} headings={headings} readingMinutes={minutes}>
+<BlogPost {...post.data} id={post.id} headings={headings} readingMinutes={minutes}>
 	<Content />
 </BlogPost>
