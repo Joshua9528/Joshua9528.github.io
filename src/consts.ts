@@ -5,6 +5,9 @@ export const SITE_DESCRIPTION = '공학도가 배터리, 구동, 제어, 에너�
 export const SITE_LANG = 'ko';
 export const SITE_LOCALE = 'ko_KR';
 
+/** 블로그 문의용 이메일. 문의 페이지, 개인정보처리방침, 광고·제휴 정책에 쓴다. */
+export const CONTACT_EMAIL = 'evlabnote.blog@gmail.com';
+
 export const AUTHOR_NAME = '배터리 열관리를 연구하는 공학도';
 export const AUTHOR_BIO =
 	'배터리 열관리를 연구하는 공학도입니다. 전공인 배터리를 출발점 삼아 구동, 제어, 에너지까지 전기차에 쓰이는 기술 전반을 공부하고, 전기차를 타거나 고르는 분들이 이해할 수 있는 말로 옮겨 적습니다.';
