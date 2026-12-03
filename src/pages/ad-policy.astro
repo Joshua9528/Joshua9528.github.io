@@ -1,8 +1,8 @@
 ---
-import { SITE_TITLE } from '../consts';
+import { CONTACT_EMAIL, SITE_TITLE } from '../consts';
 import Base from '../layouts/Base.astro';
 
-const updated = '2026년 12월 3일';
+const updated = '2026년 12월 4일';
 ---
 
 <Base title="광고·제휴 정책" description={`${SITE_TITLE}의 광고와 제휴, 협찬에 관한 원칙입니다.`}>
@@ -26,5 +26,8 @@ const updated = '2026년 12월 3일';
 	</p>
 
 	<h2>문의</h2>
-	<p>광고나 제휴 표시가 빠진 글을 발견하시면 알려 주세요. 확인 후 바로 고치겠습니다.</p>
+	<p>
+		광고·제휴 문의나 표시가 빠진 글 제보는 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>로 보내 주세요. 표시가
+		빠진 글은 확인 후 바로 고치겠습니다.
+	</p>
 </Base>
