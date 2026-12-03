@@ -1,0 +1,41 @@
+---
+// 광고 자리. 애드센스 승인 전에는 아무것도 그리지 않는다.
+// 승인 후 src/consts.ts의 ADSENSE_CLIENT와 AD_SLOTS를 채우면 이 자리에 광고가 나온다.
+import { AD_SLOTS, ADSENSE_CLIENT, type AdSlotName } from '../consts';
+
+interface Props {
+	name: AdSlotName;
+}
+
+const { name } = Astro.props;
+const slotId = AD_SLOTS[name];
+const enabled = Boolean(ADSENSE_CLIENT && slotId);
+---
+
+{
+	enabled && (
+		<aside class="ad-slot" aria-label="광고">
+			<span class="ad-label">광고</span>
+			<ins
+				class="adsbygoogle"
+				style="display:block"
+				data-ad-client={ADSENSE_CLIENT}
+				data-ad-slot={slotId}
+				data-ad-format="auto"
+				data-full-width-responsive="true"
+			/>
+			<script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+		</aside>
+	)
+}
+
+<style>
+	.ad-slot {
+		margin: 2rem 0;
+	}
+	.ad-label {
+		display: block;
+		font-size: 0.75rem;
+		color: var(--text-muted);
+	}
+</style>

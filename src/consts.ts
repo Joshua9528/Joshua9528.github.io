@@ -1,0 +1,25 @@
+// 사이트 전체에서 쓰는 기본 정보.
+
+export const SITE_TITLE = '공학도의 전기차 노트';
+export const SITE_DESCRIPTION = '배터리 열관리를 연구하는 공학도가 쓰는 전기차 배터리 관리 노트';
+export const SITE_LANG = 'ko';
+export const SITE_LOCALE = 'ko_KR';
+
+export const AUTHOR_NAME = '배터리 열관리를 연구하는 공학도';
+export const AUTHOR_BIO =
+	'배터리 열관리를 연구하는 공학도입니다. 연구하며 배운 것을 전기차를 타는 분들이 쓸 수 있는 정보로 옮겨 적습니다.';
+
+/**
+ * 애드센스 게시자 ID (예: 'ca-pub-1234567890123456').
+ * 비워 두면 광고 스크립트와 광고 자리가 화면에 아무것도 그리지 않는다.
+ * 애드센스 승인 후 이 값과 AD_SLOTS를 채우고, public/ads.txt를 추가한다.
+ */
+export const ADSENSE_CLIENT = '';
+
+/** 광고 자리별 애드센스 광고 단위 ID. 승인 후 채운다. */
+export const AD_SLOTS = {
+	postTop: '',
+	postBottom: '',
+} as const;
+
+export type AdSlotName = keyof typeof AD_SLOTS;

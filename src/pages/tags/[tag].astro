@@ -1,0 +1,34 @@
+---
+import PostList from '../../components/PostList.astro';
+import { SITE_TITLE } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { countTags, getSortedPosts, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getSortedPosts();
+	return countTags(posts).map(({ tag }) => ({
+		params: { tag },
+		props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+	}));
+}
+
+interface Props {
+	tag: string;
+	posts: Post[];
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Base title={`#${tag}`} description={`${SITE_TITLE}에서 '${tag}' 주제로 쓴 글 ${posts.length}편입니다.`}>
+	<p class="crumb"><a href="/tags/">태그</a></p>
+	<h1>#{tag}</h1>
+	<PostList posts={posts} />
+</Base>
+
+<style>
+	.crumb {
+		margin-bottom: 0.25rem;
+		font-size: 0.9em;
+	}
+</style>

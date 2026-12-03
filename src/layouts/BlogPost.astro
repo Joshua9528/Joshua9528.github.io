@@ -1,0 +1,143 @@
+---
+// 글 상세 페이지 틀: 제목, 작성일·수정일, 태그, 광고 자리(위·아래), 본문, 출처 목록, 글쓴이 소개.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import AdSlot from '../components/AdSlot.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { AUTHOR_NAME, SITE_TITLE } from '../consts';
+import { tagUrl } from '../lib/posts';
+import Base from './Base.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage, tags, sources } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	headline: title,
+	description,
+	datePublished: pubDate.toISOString(),
+	dateModified: (updatedDate ?? pubDate).toISOString(),
+	inLanguage: 'ko-KR',
+	mainEntityOfPage: canonical,
+	url: canonical,
+	keywords: tags.join(', ') || undefined,
+	author: { '@type': 'Person', name: AUTHOR_NAME },
+	publisher: { '@type': 'Organization', name: SITE_TITLE },
+	...(heroImage ? { image: new URL(heroImage.src, Astro.site).href } : {}),
+};
+---
+
+<Base
+	title={title}
+	description={description}
+	image={heroImage}
+	type="article"
+	publishedTime={pubDate}
+	modifiedTime={updatedDate}
+	tags={tags}
+	jsonLd={jsonLd}
+>
+	<article>
+		<header class="post-header">
+			<h1>{title}</h1>
+			<p class="post-dates">
+				<span>작성 <FormattedDate date={pubDate} /></span>
+				{
+					updatedDate && (
+						<span>
+							수정 <FormattedDate date={updatedDate} />
+						</span>
+					)
+				}
+			</p>
+			{
+				tags.length > 0 && (
+					<p class="post-tags">
+						{tags.map((tag) => (
+							<a class="tag" href={tagUrl(tag)}>
+								#{tag}
+							</a>
+						))}
+					</p>
+				)
+			}
+		</header>
+
+		{heroImage && <Image class="hero" width={1440} height={720} src={heroImage} alt="" />}
+
+		<AdSlot name="postTop" />
+
+		<div class="post-body">
+			<slot />
+		</div>
+
+		{
+			sources.length > 0 && (
+				<section class="sources" aria-labelledby="sources-title">
+					<h2 id="sources-title">출처</h2>
+					<ol>
+						{sources.map((source) => (
+							<li>
+								<a href={source.url} rel="noopener" target="_blank">
+									{source.title}
+								</a>
+								<span class="publisher"> · {source.publisher}</span>
+							</li>
+						))}
+					</ol>
+				</section>
+			)
+		}
+
+		<AdSlot name="postBottom" />
+
+		<AuthorBox />
+	</article>
+</Base>
+
+<style>
+	.post-header {
+		margin-bottom: 2rem;
+		padding-bottom: 1.25rem;
+		border-bottom: 1px solid var(--border);
+	}
+	.post-header h1 {
+		margin-bottom: 0.5rem;
+	}
+	.post-dates {
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1rem;
+		font-size: 0.9em;
+		color: var(--text-muted);
+	}
+	.post-tags {
+		margin: 0.6rem 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+	.hero {
+		display: block;
+		width: 100%;
+		margin-bottom: 2rem;
+	}
+	.sources {
+		margin-top: 3rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--border);
+		font-size: 0.9em;
+	}
+	.sources h2 {
+		margin-top: 0;
+		font-size: 1.1rem;
+	}
+	.publisher {
+		color: var(--text-muted);
+	}
+</style>

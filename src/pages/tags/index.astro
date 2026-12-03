@@ -1,0 +1,45 @@
+---
+import { SITE_TITLE } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { countTags, getSortedPosts, tagUrl } from '../../lib/posts';
+
+const tags = countTags(await getSortedPosts());
+---
+
+<Base title="태그" description={`${SITE_TITLE}의 글을 주제(태그)별로 모았습니다.`}>
+	<h1>태그</h1>
+	{
+		tags.length === 0 ? (
+			<p class="page-intro">아직 태그가 붙은 글이 없습니다.</p>
+		) : (
+			<ul class="tag-list">
+				{tags.map(({ tag, count }) => (
+					<li>
+						<a class="tag" href={tagUrl(tag)}>
+							#{tag}
+						</a>
+						<span class="count">{count}편</span>
+					</li>
+				))}
+			</ul>
+		)
+	}
+</Base>
+
+<style>
+	.tag-list {
+		list-style: none;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.25rem;
+	}
+	.tag-list li {
+		margin: 0;
+	}
+	.count {
+		margin-left: 0.3rem;
+		font-size: 0.85em;
+		color: var(--text-muted);
+	}
+</style>
