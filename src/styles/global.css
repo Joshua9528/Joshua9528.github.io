@@ -1,4 +1,4 @@
-/* 공학도의 전기차 노트: 전역 스타일. 기기의 다크 모드와 관계없이 항상 밝은 화면으로 보인다. */
+/* 공학도의 전기차 노트: 전역 스타일 (밝은 화면/다크 모드 공통) */
 
 :root {
 	--bg: #ffffff;
@@ -18,6 +18,21 @@
 		'Noto Sans KR', 'Malgun Gothic', sans-serif;
 	--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #14171c;
+		--surface: #1c2027;
+		--text: #d6dbe3;
+		--text-strong: #f3f5f8;
+		--text-muted: #98a2b1;
+		--border: #2c323c;
+		--accent: #4cc79a;
+		--accent-soft: #173229;
+		--code-bg: #1f242c;
+		color-scheme: dark;
+	}
 }
 
 *,
