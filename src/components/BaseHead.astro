@@ -90,7 +90,8 @@ const imageAlt = title;
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageURL} />
 
-{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+{/* '<'를 이스케이프해 글 내용에 </script>가 들어가도 스크립트가 끊기지 않게 한다. */}
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
 
 {/* 검색 엔진 소유 확인 메타 태그. 값은 src/consts.ts의 SITE_VERIFICATION에서 관리한다. */}
 {SITE_VERIFICATION.google && <meta name="google-site-verification" content={SITE_VERIFICATION.google} />}
