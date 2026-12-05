@@ -35,7 +35,7 @@ const items = headings.filter((h) => h.depth === 2);
 				</ol>
 			</nav>
 		) : (
-			<details class="toc-inline">
+			<details class="toc-inline fold" id="toc-inline">
 				<summary>목차 ({items.length})</summary>
 				<ol>
 					{items.map((h) => (
@@ -93,20 +93,26 @@ const items = headings.filter((h) => h.depth === 2);
 
 	.toc-inline {
 		margin: 0 0 2rem;
-		padding: 0.7rem 1.1rem;
+		padding: 0.1rem 1.1rem;
+		scroll-margin-top: 1rem;
 		border: 1px solid var(--border);
 		border-radius: 10px;
 		font-size: 0.92em;
 	}
 	.toc-inline summary {
-		cursor: pointer;
+		min-height: 44px;
 		font-weight: 700;
 		color: var(--text-strong);
 	}
 	.toc-inline ol {
-		margin: 0.6rem 0 0.2rem;
+		margin: 0.2rem 0 0.8rem;
+	}
+	.toc-inline li + li {
+		margin-top: 0.15rem;
 	}
 	.toc-inline a {
+		display: block;
+		padding: 0.3rem 0;
 		color: var(--text);
 		text-decoration: none;
 	}

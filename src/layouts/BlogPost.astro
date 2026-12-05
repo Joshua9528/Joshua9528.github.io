@@ -10,7 +10,9 @@ import type { CollectionEntry } from 'astro:content';
 import AdSlot from '../components/AdSlot.astro';
 import AuthorBox from '../components/AuthorBox.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import PostFeedback from '../components/PostFeedback.astro';
 import PostToc from '../components/PostToc.astro';
+import ReadingAids from '../components/ReadingAids.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import SourceBreakdown from '../components/SourceBreakdown.astro';
 import { AUTHOR_NAME, SITE_TITLE } from '../consts';
@@ -192,7 +194,7 @@ const jsonLd = {
 					<section class="faq" aria-labelledby="faq-title">
 						<h2 id="faq-title">자주 묻는 질문</h2>
 						{faq.map(({ q, a }) => (
-							<details>
+							<details class="fold">
 								<summary>{q}</summary>
 								<p>{a}</p>
 							</details>
@@ -204,21 +206,32 @@ const jsonLd = {
 			{
 				sources.length > 0 && (
 					<section class="sources" aria-labelledby="sources-title">
-						<h2 id="sources-title">출처</h2>
+						<h2 id="sources-title">출처 {sources.length}건</h2>
+						<p class="sources-note">
+							출처마다 붙인 유형은 그 자료가 어떤 성격의 근거인지 나타냅니다.{' '}
+							<a href="/about/#source-types">출처 유형 설명 보기</a>
+						</p>
 						<ol>
 							{sources.map((source) => (
 								<li>
-									{source.type && <span class="source-type">{source.type}</span>}
-									<a href={source.url} rel="noopener" target="_blank">
-										{source.title}
-									</a>
-									<span class="publisher"> · {source.publisher}</span>
+									<div class="source-row">
+									<span class="source-type">{source.type}</span>
+									<span class="source-body">
+										<a href={source.url} rel="noopener" target="_blank">
+											{source.title}
+											<span class="sr-only">(새 창)</span>
+										</a>
+										<span class="publisher"> · {source.publisher}</span>
+									</span>
+									</div>
 								</li>
 							))}
 						</ol>
 					</section>
 				)
 			}
+
+			<PostFeedback title={title} />
 
 			<AdSlot name="postBottom" />
 
@@ -227,6 +240,7 @@ const jsonLd = {
 			<AuthorBox />
 		</div>
 	</article>
+	<ReadingAids />
 </Base>
 
 <style>
@@ -373,7 +387,7 @@ const jsonLd = {
 		padding: 0.15rem 0;
 	}
 	.faq summary {
-		cursor: pointer;
+		min-height: 44px;
 		padding: 0.7rem 0;
 		font-weight: 700;
 		color: var(--text-strong);
@@ -392,13 +406,47 @@ const jsonLd = {
 		margin-top: 0;
 		font-size: 1.1rem;
 	}
+	.sources-note {
+		margin: -0.3rem 0 1rem;
+		font-size: 0.85rem;
+		color: var(--text-muted);
+	}
+	.sources ol {
+		padding-left: 1.8em;
+	}
+	.sources li + li {
+		margin-top: 0.7em;
+	}
 	.source-type {
 		display: inline-block;
-		min-width: 5.6em;
-		margin-right: 0.3em;
-		font-size: 0.8em;
+		margin-bottom: 0.1em;
+		padding: 0 0.45em;
+		border: 1px solid var(--border);
+		border-radius: 4px;
+		font-size: 0.75em;
 		font-weight: 600;
+		line-height: 1.7;
 		color: var(--accent);
+		white-space: nowrap;
+	}
+	.source-type:empty {
+		display: none;
+	}
+	.source-body {
+		display: block;
+		line-height: 1.6;
+	}
+	/* 넓은 화면: 유형 칸과 제목 칸을 나란히 */
+	@media (min-width: 640px) {
+		.source-row {
+			display: grid;
+			grid-template-columns: 6.2em minmax(0, 1fr);
+			align-items: baseline;
+			gap: 0 0.6em;
+		}
+		.source-type {
+			justify-self: start;
+		}
 	}
 	.publisher {
 		color: var(--text-muted);

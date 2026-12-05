@@ -5,7 +5,13 @@ import HeaderLink from './HeaderLink.astro';
 
 <header>
 	<nav>
-		<a class="site-title" href="/">{SITE_TITLE}</a>
+		<a class="site-title" href="/">
+			<svg class="mark" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true">
+				<rect width="64" height="64" rx="14" fill="var(--accent)"></rect>
+				<path d="M36.5 8 16 36h13.5L26 56l22-29H34.5Z" fill="var(--bg)"></path>
+			</svg>
+			{SITE_TITLE}
+		</a>
 		<div class="links">
 			<HeaderLink href="/blog/">글 목록</HeaderLink>
 			<HeaderLink href="/topics/">주제</HeaderLink>
@@ -31,10 +37,16 @@ import HeaderLink from './HeaderLink.astro';
 		gap: 0 1rem;
 	}
 	.site-title {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
 		padding: 0.9rem 0;
 		font-weight: 800;
 		color: var(--text-strong);
 		text-decoration: none;
+	}
+	.mark {
+		flex: none;
 	}
 	.links {
 		display: flex;
