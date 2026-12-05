@@ -131,7 +131,10 @@ const items = headings.filter((h) => h.depth === 2);
 				if (el.getBoundingClientRect().top <= line) current = el.id;
 			}
 			for (const link of links) {
-				link.classList.toggle('active', link.dataset.tocLink === current);
+				const isCurrent = link.dataset.tocLink === current;
+				link.classList.toggle('active', isCurrent);
+				if (isCurrent) link.setAttribute('aria-current', 'location');
+				else link.removeAttribute('aria-current');
 			}
 		};
 		update();
