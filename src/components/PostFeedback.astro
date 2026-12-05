@@ -1,0 +1,109 @@
+---
+// 글 끝 '오류 제보와 공유' 상자. 제보 메일에는 글 제목과 주소를 미리 넣어 둔다.
+// 링크 복사가 막힌 환경(권한 거부, 오래된 브라우저)에서는 주소를 직접 복사하도록 안내한다.
+import { CONTACT_EMAIL } from '../consts';
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`[오류 제보] ${title}`)}&body=${encodeURIComponent(
+	`글 주소: ${url}\n\n틀린 부분(문장이나 수치):\n\n근거 자료(있으면):\n`,
+)}`;
+---
+
+<section class="feedback" aria-labelledby="feedback-title">
+	<div class="feedback-text">
+		<h2 id="feedback-title">틀린 내용이나 더 새로운 자료가 있나요?</h2>
+		<p>알려 주시면 원문과 대조해 고치고, 고친 날짜를 글 위쪽 '최종 수정'에 남깁니다.</p>
+	</div>
+	<div class="feedback-actions">
+		<a class="btn btn-primary" href={mailto}>오류 제보하기</a>
+		<button class="btn" type="button" data-copy-link={url}>링크 복사</button>
+	</div>
+	<p class="copy-status" role="status" aria-live="polite"></p>
+</section>
+
+<style>
+	.feedback {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.8rem 1.5rem;
+		margin-top: 3rem;
+		padding: 1.2rem 1.4rem;
+		border: 1px solid var(--border);
+		border-left: 4px solid var(--accent);
+		border-radius: 12px;
+	}
+	.feedback-text {
+		flex: 1 1 20rem;
+	}
+	.feedback h2 {
+		margin: 0 0 0.2rem;
+		font-size: 1rem;
+	}
+	.feedback p {
+		margin: 0;
+		font-size: 0.88rem;
+		color: var(--text-muted);
+		line-height: 1.6;
+	}
+	.feedback-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 1rem;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		background: var(--bg);
+		color: var(--text-strong);
+		font: inherit;
+		font-size: 0.88rem;
+		font-weight: 600;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	.btn:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+	.btn-primary {
+		border-color: var(--accent);
+		background: var(--accent);
+		color: var(--bg);
+	}
+	.btn-primary:hover {
+		color: var(--bg);
+		filter: brightness(1.1);
+	}
+	.copy-status {
+		flex-basis: 100%;
+	}
+	.copy-status:empty {
+		display: none;
+	}
+</style>
+
+<script>
+	for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-link]')) {
+		const status = button.closest('.feedback')?.querySelector('.copy-status');
+		button.addEventListener('click', async () => {
+			const url = button.dataset.copyLink ?? location.href;
+			try {
+				await navigator.clipboard.writeText(url);
+				if (status) status.textContent = '글 주소를 복사했습니다.';
+			} catch {
+				if (status) status.textContent = `복사하지 못했습니다. 주소를 직접 복사해 주세요: ${url}`;
+			}
+		});
+	}
+</script>

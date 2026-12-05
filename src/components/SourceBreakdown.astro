@@ -28,6 +28,7 @@ const max = Math.max(1, ...rows.map((r) => r.count));
 						</div>
 					))}
 				</dl>
+				<a class="breakdown-more" href="/about/#source-types">출처 유형 설명</a>
 			</section>
 		) : (
 			<p class="chips" aria-label="출처 유형별 개수">
@@ -36,6 +37,7 @@ const max = Math.max(1, ...rows.map((r) => r.count));
 						{type} <b>{count}</b>
 					</span>
 				))}
+				<a class="chips-link" href="#sources-title">출처 목록 보기</a>
 			</p>
 		))
 }
@@ -97,6 +99,18 @@ const max = Math.max(1, ...rows.map((r) => r.count));
 		border: 1px solid var(--border);
 		border-radius: 6px;
 		font-size: 0.75rem;
+		color: var(--text-muted);
+	}
+	.chips-link {
+		align-self: center;
+		margin-left: 0.2rem;
+		font-size: 0.78rem;
+		font-weight: 600;
+	}
+	.breakdown-more {
+		display: inline-block;
+		margin-top: 0.6rem;
+		font-size: 0.78rem;
 		color: var(--text-muted);
 	}
 	.chips b {

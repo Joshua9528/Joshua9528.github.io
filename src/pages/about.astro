@@ -1,6 +1,17 @@
 ---
 import { AUTHOR_BIO, SITE_TITLE } from '../consts';
 import Base from '../layouts/Base.astro';
+import type { SourceType } from '../lib/sources';
+
+// 출처 유형 설명. 순서는 src/lib/sources.ts의 SOURCE_TYPES와 같다.
+const SOURCE_TYPE_NOTES: { type: SourceType; note: string }[] = [
+	{ type: '논문', note: '동료 심사를 거친 학술지 논문과 학회 기술 논문입니다. 실험 조건과 방법이 공개돼 있어 가장 먼저 찾습니다.' },
+	{ type: '정부·연구소', note: '정부 기관과 국립연구소의 시험 보고서, 통계, 법령입니다. 제도와 규정은 현행 법령 원문으로 확인합니다.' },
+	{ type: '시험기관', note: '자동차협회처럼 제조사와 독립된 기관이 같은 조건에서 여러 차를 시험한 결과입니다.' },
+	{ type: '운행 데이터', note: '실제로 달린 많은 차의 기록을 모아 분석한 자료입니다. 실사용 조건을 보여 주지만 시험처럼 조건이 통제되지는 않습니다.' },
+	{ type: '제조사', note: '취급설명서와 기술 자료입니다. 기능 이름과 동작 조건을 확인하는 데 쓰고, 성능 주장은 다른 근거와 함께 봅니다.' },
+	{ type: '언론', note: '차주 인터뷰, 사례, 최근 소식을 전할 때 보조로 씁니다.' },
+];
 ---
 
 <Base title="소개" description={`${SITE_TITLE}와 글쓴이를 소개합니다.`}>
@@ -19,7 +30,7 @@ import Base from '../layouts/Base.astro';
 
 	<h2>글을 쓰는 원칙</h2>
 	<ul>
-		<li>수치에는 출처를 달고, 글 끝에 출처 목록을 둡니다. 제조사 공식 자료와 정부·공공기관 자료를 우선합니다.</li>
+		<li>수치에는 출처를 달고, 글 끝에 출처 목록을 둡니다. 논문, 정부·연구기관, 시험기관 자료를 먼저 찾고 언론은 보조로 씁니다.</li>
 		<li>장점과 한계를 함께 쓰고, 차종마다 다른 내용은 일반화하지 않습니다.</li>
 		<li>
 			화재나 충전 설비처럼 안전과 관련된 내용은 제조사와 공식 기관의 안내를 따르시길 권합니다. 이 블로그의 글은
@@ -28,9 +39,25 @@ import Base from '../layouts/Base.astro';
 		<li>잘못된 내용을 발견하면 고치고, 고친 날짜를 글에 표시합니다.</li>
 	</ul>
 
+	<h2 id="source-types">출처 유형 읽는 법</h2>
+	<p>
+		글마다 제목 아래(넓은 화면에서는 왼쪽에도) 출처 유형별 개수를, 글 끝 출처 목록에는 출처마다 유형을 표시합니다. 유형은 아래 순서로 먼저
+		찾고, 한 유형만으로 결론을 내리지 않도록 서로 다른 유형을 함께 씁니다.
+	</p>
+	<dl class="source-types">
+		{
+			SOURCE_TYPE_NOTES.map(({ type, note }) => (
+				<div>
+					<dt>{type}</dt>
+					<dd>{note}</dd>
+				</div>
+			))
+		}
+	</dl>
+
 	<h2>광고와 제휴</h2>
 	<p>
-		광고나 제휴가 있을 경우의 원칙은 <a href="/ad-policy/">광고·제휴 정책</a>에, 개인정보 처리 방식은
+		광고나 제휴가 있을 경우의 원칙은 <a href="/ad-policy/">광고·제휴 정책</a>에, 개인정보 처리 방식은{' '}
 		<a href="/privacy/">개인정보처리방침</a>에 적어 두었습니다.
 	</p>
 
@@ -39,3 +66,34 @@ import Base from '../layouts/Base.astro';
 		내용 오류 제보나 주제 제안은 <a href="/contact/">문의</a> 페이지에 적힌 이메일로 보내 주세요.
 	</p>
 </Base>
+
+<style>
+	.source-types {
+		margin: 0 0 1.2em;
+		border-top: 1px solid var(--border);
+	}
+	.source-types div {
+		display: grid;
+		grid-template-columns: 7em minmax(0, 1fr);
+		gap: 0 1rem;
+		padding: 0.7rem 0;
+		border-bottom: 1px solid var(--border);
+	}
+	.source-types dt {
+		font-weight: 700;
+		color: var(--accent);
+	}
+	.source-types dd {
+		margin: 0;
+		font-size: 0.95em;
+		line-height: 1.7;
+	}
+	@media (max-width: 480px) {
+		.source-types div {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	#source-types {
+		scroll-margin-top: 1.25rem;
+	}
+</style>

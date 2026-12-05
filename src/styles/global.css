@@ -249,7 +249,8 @@ main:focus {
 .skip-link {
 	position: absolute;
 	left: 0.5rem;
-	top: -3rem;
+	top: 0.5rem;
+	transform: translateY(-200%);
 	z-index: 100;
 	padding: 0.6rem 1rem;
 	background: var(--bg);
@@ -259,5 +260,37 @@ main:focus {
 	text-decoration: none;
 }
 .skip-link:focus {
-	top: 0.5rem;
+	transform: none;
+}
+
+/* 접히는 상자(목차, 자주 묻는 질문)의 열림 표시: 기본 삼각형 대신 꺾쇠 */
+details.fold > summary {
+	list-style: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	cursor: pointer;
+}
+details.fold > summary::-webkit-details-marker {
+	display: none;
+}
+details.fold > summary::after {
+	content: '';
+	flex: none;
+	width: 0.5em;
+	height: 0.5em;
+	margin-right: 0.2em;
+	border-right: 2px solid var(--text-muted);
+	border-bottom: 2px solid var(--text-muted);
+	transform: translateY(-25%) rotate(45deg);
+	transition: transform 0.15s ease;
+}
+details.fold[open] > summary::after {
+	transform: translateY(25%) rotate(-135deg);
+}
+@media (prefers-reduced-motion: reduce) {
+	details.fold > summary::after {
+		transition: none;
+	}
 }
