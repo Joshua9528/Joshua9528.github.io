@@ -8,6 +8,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: '사이트맵의 모든 주소를 IndexNow로 알릴까요?'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -41,3 +46,30 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  indexnow:
+    # 게시가 끝나면 바뀐 글 주소를 IndexNow(빙·네이버 등)로 알린다.
+    # 알림이 실패해도 게시는 이미 끝났으므로 사이트에는 영향이 없다.
+    if: github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # 러너에 기본으로 깔린 Node로 충분하다(fetch 내장, 의존성 없음).
+      - name: Notify IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ inputs.indexnow_all }}
+        run: |
+          if [ "$ALL" = "true" ]; then
+            node scripts/indexnow.mjs all
+          elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- src/content/blog \
+              | xargs -r node scripts/indexnow.mjs changed
+          else
+            echo "비교할 이전 커밋이 없어 건너뜁니다."
+          fi
