@@ -12,7 +12,7 @@ summary:
   - 충전 중 예열, 열선 우선, 급속충전 전 컨디셔닝 순으로 효과가 큽니다.
 faq:
   - q: 전기차는 겨울에 주행거리가 얼마나 줄어드나요?
-    a: 미국 전기차 5만 9천여 대의 운행 기록에서 0°C에서는 평균 22%, 영하 7°C에서는 평균 31%가 줄었습니다. 상온에서 400km를 달리는 차라면 한겨울에는 약 280~310km입니다. 차종 차이도 커서 국내 저온 인증값 기준으로 아이오닉 5는 20.1%, 테슬라 모델 Y는 24.5% 줄었습니다.
+    a: 미국 전기차 5만 9천여 대의 운행 기록에서 0°C에서는 평균 22%, 영하 7°C에서는 평균 31%가 줄었습니다. 상온에서 400km를 달리는 차라면 한겨울에는 약 280~310km입니다. 2026년 11월 공개된 국내 저온 인증 자료에서도 인기 차종 네 종이 18.7~24.5% 줄었습니다.
   - q: 겨울에 전기차 주행거리가 줄어드는 가장 큰 이유는 무엇인가요?
     a: 실내 난방입니다. 미국자동차협회 시험에서 영하 7°C에 난방을 켜면 주행거리가 41% 줄었고, 늘어난 에너지의 약 3분의 2가 난방에 쓰였습니다. 나머지는 배터리가 차가워져 내부 저항이 커지고 꺼내 쓸 수 있는 에너지가 줄어드는 몫입니다.
   - q: 겨울에 전기차 급속충전이 느린 이유는 무엇인가요?
@@ -32,16 +32,16 @@ sources:
   - { title: "Cold Weather Best Practices (Cybertruck 취급설명서)", url: "https://tesla.com/ownersmanual/cybertruck/en_us/GUID-F907200E-A619-4A95-A0CF-94E0D03BEBEF.html", publisher: "테슬라", type: "제조사" }
   - { title: "전기차(EV) 특화 기능 사용하기 (현대차 전기차 취급설명서, 2025년판)", url: "https://ownersmanual.hyundai.com/full_webhelp/ME/2025/ko_KR/id225JFA0005H.html", publisher: "현대자동차", type: "제조사" }
   - { title: "겨울철 전기차 주행거리 관리 (HMG 저널)", url: "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000044655", publisher: "현대자동차그룹 (2022)", type: "제조사" }
-  - { title: "400km 달리던 내 차, 영하 7도엔 276km…겨울 전기차의 비밀", url: "https://www.tech42.co.kr/?p=124245", publisher: "테크42 (2026)", type: "언론" }
-  - { title: "겨울철 전기차 주행거리 관련 기사", url: "https://isplus.com/article/view/isp202212260003", publisher: "일간스포츠 (2022)", type: "언론" }
+  - { title: "추위 타는 전기차…저온 주행거리 최대 24.5% '뚝' (기후에너지환경부 인증 자료)", url: "https://www.inews24.com/view/2023502", publisher: "아이뉴스24 (2026)", type: "언론" }
+  - { title: "전기차 겨울철 주행거리 '뚝' (환경부 무공해차 통합누리집 인증 자료, 뉴스1 기사 전재)", url: "https://www.insight.co.kr/news/424454", publisher: "뉴스1·인사이트 (2022)", type: "언론" }
   - { title: "'Electric Car Pride' Shrinks in Cold Wave", url: "https://www.asiae.co.kr/en/article/2022122909414809961", publisher: "아시아경제 (2022)", type: "언론" }
   - { title: "Slik taklet elbilene vinterværet (El Prix 2025)", url: "https://www.naf.no/elbil/elprix-nytt/elprix-vinter-2025-rekkevidde", publisher: "노르웨이 자동차협회 NAF (2025)", type: "시험기관" }
   - { title: "How do EVs Perform at -32°C?", url: "https://www.fia.com/news/how-do-evs-perform-32degc-24-models-face-ultimate-winter-test", publisher: "국제자동차연맹 FIA (2026)", type: "시험기관" }
 ---
 
-2022년 겨울 한 일간지가 만난 전기차 차주는 봄가을보다 주행거리가 100km 넘게 줄어 지방에 내려가기가 겁난다고 말했습니다. 같은 기사에는 구매 상담 중 겨울 주행거리가 300km에서 260km로 준다는 설명을 듣고 구매를 접은 30대 소비자도 나옵니다. 2021년 말 신차 구매자 729명 조사에서는 20%가 겨울 주행거리 감소를 전기차의 가장 큰 단점으로 꼽았습니다.
+2026년 11월 공개된 국내 저온 주행거리 인증 자료를 보면, 요즘 많이 팔리는 전기차 네 종도 영하의 날씨에서는 상온보다 18.7\~24.5% 짧게 달렸습니다. 테슬라 모델 Y(프리미엄 RWD)는 400km에서 302km로, 기아 EV3(롱레인지 2WD)는 510km에서 401km로 줄었습니다. 최신 전기차도 추위에 주행거리가 줄어드는 것은 마찬가지입니다.
 
-이 불만은 숫자로도 확인됩니다. 미국 전기차 5만 9천여 대의 운행 기록을 보면 0°C에서 평균 78%, 영하 7°C에서 69%의 주행거리가 남았습니다. 상온에서 400km를 달리던 차라면 한겨울에는 약 280\~310km입니다. 줄어드는 원인을 하나씩 나눠 보면, 그중 운전자가 손쓸 수 있는 부분이 꽤 큽니다.
+해외 운행 기록도 같은 결과를 보여 줍니다. 2026년 11월 발표된 미국 전기차 5만 9천여 대의 운행 기록 분석을 보면 0°C에서 평균 78%, 영하 7°C에서 69%의 주행거리가 남았습니다. 상온에서 400km를 달리던 차라면 한겨울에는 약 280\~310km입니다. 줄어드는 원인을 하나씩 나눠 보면, 그중 운전자가 손쓸 수 있는 부분이 꽤 큽니다.
 
 <figure class="post-figure"><svg viewBox="0 0 400 218" role="img" aria-labelledby="fig-range-t fig-range-d" style="width:100%;height:auto;font-family:var(--font-sans)"><title id="fig-range-t">기온별 전기차 주행거리 유지율</title><desc id="fig-range-d">상온 주행거리를 100으로 볼 때 0°C에서 평균 78%, 영하 7°C에서 69%가 남는다. 상온 400km 차라면 약 312km와 276km다.</desc><style>.lbl{fill:var(--text);font-size:16px}.val{fill:var(--text-strong);font-size:16px;font-weight:700}.sub{fill:var(--text-muted);font-size:14px}.ax{stroke:var(--border);stroke-width:1}</style><line x1="8" x2="8" y1="30" y2="212" class="ax"/><text x="8" y="24" class="lbl" text-anchor="start">상온 (기준)</text><text x="392" y="24" class="sub" text-anchor="end">400km</text><path d="M8,34 H294.0 Q298.0,34 298.0,38 V54 Q298.0,58 294.0,58 H8 Z" fill="var(--text-muted)" fill-opacity="0.45"/><text x="306.0" y="52" class="val" text-anchor="start">100%</text><text x="8" y="94" class="lbl" text-anchor="start">0°C</text><text x="392" y="94" class="sub" text-anchor="end">약 312km</text><path d="M8,104 H230.2 Q234.2,104 234.2,108 V124 Q234.2,128 230.2,128 H8 Z" fill="var(--accent)"/><text x="242.2" y="122" class="val" text-anchor="start">78%</text><text x="8" y="164" class="lbl" text-anchor="start">영하 7°C</text><text x="392" y="164" class="sub" text-anchor="end">약 276km</text><path d="M8,174 H204.1 Q208.1,174 208.1,178 V194 Q208.1,198 204.1,198 H8 Z" fill="var(--accent)"/><text x="216.1" y="192" class="val" text-anchor="start">69%</text></svg><figcaption>기온별 평균 주행거리 유지율. 오른쪽 숫자는 상온에서 400km를 달리는 차에 적용한 값입니다.</figcaption></figure>
 
@@ -51,7 +51,7 @@ sources:
 
 <figure class="post-figure"><svg viewBox="0 0 400 148" role="img" aria-labelledby="fig-heat-t fig-heat-d" style="width:100%;height:auto;font-family:var(--font-sans)"><title id="fig-heat-t">영하 7°C에서 난방 유무에 따른 주행거리 감소</title><desc id="fig-heat-d">영하 7°C에서 난방을 끄면 주행거리가 약 12% 줄고, 난방을 켜면 41% 준다.</desc><style>.lbl{fill:var(--text);font-size:16px}.val{fill:var(--text-strong);font-size:16px;font-weight:700}.sub{fill:var(--text-muted);font-size:14px}.ax{stroke:var(--border);stroke-width:1}</style><line x1="8" x2="8" y1="30" y2="142" class="ax"/><text x="8" y="24" class="lbl" text-anchor="start">난방 끔</text><path d="M8,34 H73.6 Q77.6,34 77.6,38 V54 Q77.6,58 73.6,58 H8 Z" fill="var(--text-muted)" fill-opacity="0.55"/><text x="85.6" y="52" class="val" text-anchor="start">-12%</text><text x="8" y="94" class="lbl" text-anchor="start">난방 켬</text><path d="M8,104 H241.8 Q245.8,104 245.8,108 V124 Q245.8,128 241.8,128 H8 Z" fill="var(--accent)"/><text x="253.8" y="122" class="val" text-anchor="start">-41%</text></svg><figcaption>영하 7°C에서 상온 대비 주행거리 감소 폭. 차이의 대부분은 실내 난방이 만듭니다.</figcaption></figure>
 
-엔진차와 이만큼 차이 나는 이유는 난방에 쓰는 열을 어디서 얻느냐에 있습니다. 휘발유 엔진은 만든 에너지의 75\~85%를 열로 잃는데, 엔진차는 이 버려지는 열로 실내를 데웁니다. 반면 전기차는 구동 효율이 높아 버려지는 열이 적으므로, 난방에 배터리 전기를 따로 써야 합니다. 실내 공조에 드는 전력은 2\~4kW 수준으로, 현대차그룹도 구동 모터 다음으로 에너지를 많이 쓰는 장치로 히터를 꼽습니다. 히터 바람을 세게 올릴 때마다 남은 주행거리가 눈에 띄게 줄어든다는, 언론에 소개된 차주들의 불만도 같은 원인에서 나옵니다.
+엔진차와 이만큼 차이 나는 이유는 난방에 쓰는 열을 어디서 얻느냐에 있습니다. 휘발유 엔진은 만든 에너지의 75\~85%를 열로 잃는데, 엔진차는 이 버려지는 열로 실내를 데웁니다. 반면 전기차는 구동 효율이 높아 버려지는 열이 적으므로, 난방에 배터리 전기를 따로 써야 합니다. 실내 공조에 드는 전력은 2\~4kW 수준으로, 현대차그룹도 구동 모터 다음으로 에너지를 많이 쓰는 장치로 히터를 꼽습니다.
 
 히트펌프는 바깥 공기와 모터·인버터에서 나오는 열을 모아 실내로 옮깁니다. 미국 국립재생에너지연구소가 히트펌프를 전기로 직접 열을 만드는 전열(PTC) 히터와 비교한 연구에서, 히트펌프는 영하 5°C에서 난방 에너지를 40% 덜 썼습니다. 실제 운행 기록에서도 히트펌프는 0°C 주행거리를 최대 8% 늘렸습니다. 다만 기온이 크게 내려갈수록 효율이 떨어져 효과가 줄어듭니다.
 
@@ -61,11 +61,17 @@ sources:
 
 리튬이온 배터리는 온도가 내려가면 전해질의 이온 전도도가 낮아지고, 전극에서 전하가 오가는 반응도 느려집니다. 그 결과 내부 저항이 커지고 꺼내 쓸 수 있는 에너지가 줄어듭니다.
 
-충전에서는 차이가 더 크게 드러납니다. 저온에서 충전하면 흑연 음극 표면에 리튬 금속이 쌓이는 리튬 석출 위험이 커지고, 이는 성능 저하와 안전 문제로 이어집니다. 그래서 테슬라 취급설명서도 배터리가 차가우면 충전 속도와 회생제동이 제한될 수 있다고 안내합니다. 회생제동이 약해지는 원리는 [회생제동과 원페달은 어떻게 전기를 만들까?](/blog/regenerative-braking-one-pedal/)에서 따로 정리했습니다. 2022년 12월 미국에서는 한 라디오 진행자가 영하 7°C 날씨에 급속충전기에 꽂은 테슬라 모델 S가 제대로 충전되지 않아 움직일 수 없었다는 글을 올려 화제가 됐습니다. 반대로 2026년 1월 영하 32°C까지 내려간 노르웨이 겨울 시험에서는 배터리를 미리 데운 차 대부분이 제조사가 밝힌 10\~80% 충전 시간에 가깝게 충전했습니다. 충전 속도는 날씨보다 **충전 직전 배터리 온도**에 달려 있다는 뜻입니다.
+충전에서는 차이가 더 크게 드러납니다. 저온에서 충전하면 흑연 음극 표면에 리튬 금속이 쌓이는 리튬 석출 위험이 커지고, 이는 성능 저하와 안전 문제로 이어집니다. 그래서 테슬라 취급설명서도 배터리가 차가우면 충전 속도와 회생제동이 제한될 수 있다고 안내합니다. 회생제동이 약해지는 원리는 [회생제동과 원페달은 어떻게 전기를 만들까?](/blog/regenerative-braking-one-pedal/)에서 따로 정리했습니다. 2022년 12월 미국에서는 한 라디오 진행자가 영하 7°C 날씨에 급속충전기에 꽂은 테슬라 모델 S가 제대로 충전되지 않아 움직일 수 없었다는 글을 올려 화제가 됐습니다. 4년 뒤인 2026년 1월, 영하 32°C까지 내려간 노르웨이 겨울 시험에서는 배터리를 미리 데운 차 대부분이 제조사가 밝힌 10\~80% 충전 시간에 가깝게 충전했습니다. 충전 속도는 날씨보다 **충전 직전 배터리 온도**에 달려 있다는 뜻입니다.
 
 ## 차종에 따라 결과가 크게 갈립니다
 
-국내 인증값으로 보면(저온 시험은 영하 7±3°C에서 히터를 켜고 측정) 아이오닉 5(2WD 롱레인지, 19인치 바퀴)는 462km에서 369km로 20.1%, 테슬라 모델 Y(프리미엄 RWD)는 400km에서 302km로 24.5% 줄었습니다. 2025년 1월 노르웨이 자동차협회는 영하 6°C\~영상 8°C에서 실주행 시험을 했습니다. 운전자들은 차가 제한속도를 유지하지 못할 때까지 달리며 50km마다 소비 전력, 배터리 잔량, 남은 주행거리를 보고했고, 계기판 거리계를 믿기 어려워 실제 주행거리는 위치 기록으로 따로 계산했습니다. 그 결과 평균 감소 폭은 19.4%였지만, 차종별로는 폴스타 3가 4.1%, 푸조 E-3008이 28.6%로 일곱 배 가까이 차이가 났습니다. 다른 사람의 겨울 후기를 내 차에 그대로 대입하기 어려운 이유입니다. 차를 고를 때는 상온과 저온 인증 주행거리를 함께 보는 편이 정확합니다.
+앞의 국내 인증 자료(저온 시험은 영하 7°C 안팎에서 히터를 켜고 측정)에서도 감소 폭은 기아 EV5(롱레인지 2WD) 18.7%부터 테슬라 모델 Y 24.5%까지 차종마다 달랐습니다.
+
+같은 차의 옛 자료와 새 자료를 나란히 놓으면 무엇이 바뀌었는지도 보입니다. 아이오닉 5(2WD 롱레인지, 19인치 바퀴)는 2022년 인증에서 상온 423km, 저온 345km로 18.4% 줄었습니다. 2026년 공개 자료의 부분 변경 모델(더 뉴 아이오닉 5)은 상온 462km, 저온 369km로 20.1% 줄었습니다. 4년 사이 겨울에 실제로 달릴 수 있는 거리는 24km 늘었지만, 추위에 줄어드는 비율은 거의 그대로입니다. 그래서 겨울 대책은 새 차에서도 여전히 쓸모가 있습니다.
+
+<figure class="post-figure"><svg viewBox="0 0 400 232" role="img" aria-labelledby="fig-cert-t fig-cert-d" style="width:100%;height:auto;font-family:var(--font-sans)"><title id="fig-cert-t">아이오닉 5 국내 인증 주행거리, 2022년과 2026년 비교</title><desc id="fig-cert-d">아이오닉 5 2WD 롱레인지 19인치의 국내 인증 주행거리. 2022년 자료는 상온 423km, 저온 345km로 18.4% 감소. 2026년 자료(더 뉴 아이오닉 5)는 상온 462km, 저온 369km로 20.1% 감소. 저온 주행거리는 24km 늘었지만 감소 비율은 비슷하다.</desc><style>.lbl{fill:var(--text);font-size:16px}.val{fill:var(--text-strong);font-size:16px;font-weight:700}.sub{fill:var(--text-muted);font-size:14px}.ax{stroke:var(--border);stroke-width:1}</style><line x1="8" x2="8" y1="30" y2="200" class="ax"/><text x="8" y="24" class="lbl" text-anchor="start">2022년 인증</text><text x="392" y="24" class="sub" text-anchor="end">-18.4%</text><rect x="8" y="34" width="238" height="22" rx="4" fill="var(--text-muted)" fill-opacity="0.35"/><text x="254" y="51" class="sub" text-anchor="start">상온 423km</text><rect x="8" y="62" width="194" height="22" rx="4" fill="var(--accent)"/><text x="210" y="79" class="val" text-anchor="start">저온 345km</text><text x="8" y="124" class="lbl" text-anchor="start">2026년 인증</text><text x="392" y="124" class="sub" text-anchor="end">-20.1%</text><rect x="8" y="134" width="260" height="22" rx="4" fill="var(--text-muted)" fill-opacity="0.35"/><text x="276" y="151" class="sub" text-anchor="start">상온 462km</text><rect x="8" y="162" width="208" height="22" rx="4" fill="var(--accent)"/><text x="224" y="179" class="val" text-anchor="start">저온 369km</text><text x="8" y="224" class="sub" text-anchor="start">저온 주행거리는 늘었지만, 줄어드는 비율은 그대로입니다.</text></svg><figcaption>아이오닉 5(2WD 롱레인지, 19인치 바퀴)의 국내 인증 주행거리. 2022년 자료와 2026년 공개 자료(부분 변경 모델 더 뉴 아이오닉 5)를 나란히 놓았습니다.</figcaption></figure>
+
+2025년 1월 노르웨이 자동차협회는 영하 6°C\~영상 8°C에서 실주행 시험을 했습니다. 운전자들은 차가 제한속도를 유지하지 못할 때까지 달리며 50km마다 소비 전력, 배터리 잔량, 남은 주행거리를 보고했고, 계기판 거리계를 믿기 어려워 실제 주행거리는 위치 기록으로 따로 계산했습니다. 그 결과 평균 감소 폭은 19.4%였지만, 차종별로는 폴스타 3가 4.1%, 푸조 E-3008이 28.6%로 일곱 배 가까이 차이가 났습니다. 다른 사람의 겨울 후기를 내 차에 그대로 대입하기 어려운 이유입니다. 차를 고를 때는 상온과 저온 인증 주행거리를 함께 보는 편이 정확합니다.
 
 ## 운전자가 할 수 있는 일
 
