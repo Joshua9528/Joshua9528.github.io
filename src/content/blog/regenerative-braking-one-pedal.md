@@ -46,7 +46,7 @@ sources:
 
 <figure class="post-figure"><svg viewBox="0 0 400 250" role="img" aria-labelledby="fig-flow-t fig-flow-d" style="width:100%;height:auto;font-family:var(--font-sans)"><title id="fig-flow-t">가속할 때와 회생제동할 때의 에너지 흐름</title><desc id="fig-flow-d">가속할 때는 배터리 전기가 인버터와 모터를 거쳐 바퀴를 돌린다. 회생제동할 때는 바퀴의 운동 에너지가 모터(발전기)와 인버터를 거쳐 배터리로 돌아간다.</desc><style>.lbl{fill:var(--text);font-size:15px}.val{fill:var(--text-strong);font-size:16px;font-weight:700}.sub{fill:var(--text-muted);font-size:14px}</style><text x="8" y="22" class="val">가속할 때</text><rect x="8" y="34" width="84" height="44" rx="8" fill="var(--surface)" stroke="var(--border)"/><text x="50" y="61" class="lbl" text-anchor="middle">배터리</text><rect x="112" y="34" width="84" height="44" rx="8" fill="var(--surface)" stroke="var(--border)"/><text x="154" y="61" class="lbl" text-anchor="middle">인버터</text><rect x="216" y="34" width="84" height="44" rx="8" fill="var(--surface)" stroke="var(--border)"/><text x="258" y="61" class="lbl" text-anchor="middle">모터</text><rect x="320" y="34" width="72" height="44" rx="8" fill="var(--surface)" stroke="var(--border)"/><text x="356" y="61" class="lbl" text-anchor="middle">바퀴</text><path d="M94,56 h12 M198,56 h12 M302,56 h12" stroke="var(--text-muted)" stroke-width="4"/><path d="M110,56 l-7,-5 v10 z M214,56 l-7,-5 v10 z M318,56 l-7,-5 v10 z" fill="var(--text-muted)"/><text x="8" y="132" class="val">회생제동할 때</text><rect x="8" y="144" width="84" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--border)"/><text x="50" y="171" class="lbl" text-anchor="middle">배터리</text><rect x="112" y="144" width="84" height="44" rx="8" fill="var(--surface)" stroke="var(--border)"/><text x="154" y="171" class="lbl" text-anchor="middle">인버터</text><rect x="216" y="144" width="84" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--border)"/><text x="258" y="171" class="lbl" text-anchor="middle">발전기</text><rect x="320" y="144" width="72" height="44" rx="8" fill="var(--surface)" stroke="var(--border)"/><text x="356" y="171" class="lbl" text-anchor="middle">바퀴</text><path d="M96,166 h12 M200,166 h12 M304,166 h12" stroke="var(--accent)" stroke-width="4"/><path d="M94,166 l7,-5 v10 z M198,166 l7,-5 v10 z M302,166 l7,-5 v10 z" fill="var(--accent)"/><text x="8" y="222" class="sub">같은 모터가 방향만 바꿔, 달리던 힘을 전기로 되돌립니다.</text><text x="8" y="242" class="sub">그래서 회생제동은 곧 배터리 충전입니다.</text></svg><figcaption>가속할 때와 회생제동할 때의 에너지 흐름 개념도.</figcaption></figure>
 
-엔진차는 브레이크 패드와 디스크를 마찰시켜 달리던 힘을 열로 버립니다. 전기차는 그 힘의 일부를 다시 씁니다. 미국 에너지부가 2012년형 닛산 리프 시험 자료로 계산한 값을 보면, 회생제동으로 되찾은 에너지는 시내 주행에서 32%, 시내·고속도로 복합 주행에서 17%, 고속도로 주행에서 6%였습니다. 10년 넘은 차의 자료지만, 서고 출발하기를 반복하는 저속 주행에서 회생제동이 유리하다는 경향은 아래의 2026년 시험에서도 같습니다. 자주 서고 출발하는 시내에서 효과가 크고, 일정한 속도로 오래 달리는 고속도로에서는 작습니다. 미국 에너지부·환경보호청은 되찾은 에너지까지 치면 시내 주행에서 전기차가 바퀴로 보내는 에너지의 비율이 최대 94%에 이른다고 설명합니다.
+엔진차는 브레이크 패드와 디스크를 마찰시켜 달리던 힘을 열로 버립니다. 전기차는 그 힘의 일부를 다시 씁니다. 미국 에너지부가 2012년형 닛산 리프 시험 자료로 계산한 값을 보면, 회생제동으로 되찾은 에너지는 시내 주행에서 32%, 시내·고속도로 복합 주행에서 17%, 고속도로 주행에서 6%였습니다. 자주 서고 출발하는 시내에서 효과가 크고, 일정한 속도로 오래 달리는 고속도로에서는 작습니다. 10년 넘은 차의 자료지만, 저속 주행에서 회생제동이 유리하다는 경향은 아래의 2026년 시험에서도 같습니다. 미국 에너지부·환경보호청은 되찾은 에너지까지 치면 시내 주행에서 전기차가 바퀴로 보내는 에너지의 비율이 최대 94%에 이른다고 설명합니다.
 
 <figure class="post-figure"><svg viewBox="0 0 400 218" role="img" aria-labelledby="fig-regen-t fig-regen-d" style="width:100%;height:auto;font-family:var(--font-sans)"><title id="fig-regen-t">주행 조건별 회생제동으로 되찾은 에너지</title><desc id="fig-regen-d">2012년형 닛산 리프 시험 자료에서 회생제동으로 되찾은 에너지는 시내 32%, 복합 17%, 고속도로 6%였다.</desc><style>.lbl{fill:var(--text);font-size:16px}.val{fill:var(--text-strong);font-size:16px;font-weight:700}.ax{stroke:var(--border);stroke-width:1}</style><line x1="8" x2="8" y1="30" y2="212" class="ax"/><text x="8" y="24" class="lbl">시내 주행</text><path d="M8,34 H225 Q229,34 229,38 V54 Q229,58 225,58 H8 Z" fill="var(--accent)"/><text x="237" y="52" class="val">32%</text><text x="8" y="94" class="lbl">복합 주행</text><path d="M8,104 H121 Q125,104 125,108 V124 Q125,128 121,128 H8 Z" fill="var(--accent)" fill-opacity="0.7"/><text x="133" y="122" class="val">17%</text><text x="8" y="164" class="lbl">고속도로 주행</text><path d="M8,174 H45 Q49,174 49,178 V194 Q49,198 45,198 H8 Z" fill="var(--accent)" fill-opacity="0.45"/><text x="57" y="192" class="val">6%</text></svg><figcaption>회생제동으로 되찾은 에너지의 비율(미국 에너지부, 2012년형 닛산 리프, 22°C 시험 자료).</figcaption></figure>
 
@@ -60,15 +60,15 @@ sources:
 
 ## 완충 직후 회생제동이 약한 이유
 
-회생제동은 결국 배터리 충전입니다. 그래서 배터리가 전기를 받을 수 없는 상태면 회생제동도 약해질 수밖에 없습니다. 첫 번째 경우가 배터리가 거의 가득 찼을 때입니다.
+회생제동은 결국 배터리 충전입니다. 그래서 배터리가 전기를 받지 못하는 상태라면 회생제동도 약해집니다. 첫 번째 경우가 배터리가 거의 가득 찼을 때입니다.
 
 리튬이온 배터리는 충전량이 높아질수록 셀 전압이 최대 한계에 가까워집니다. 급속충전 연구를 정리한 2019년 리뷰 논문은 충전량이 높은 구간에서는 셀 전압 한계를 넘지 않도록 전류를 점점 줄여야 한다고 설명합니다. 급속충전이 보통 80% 안팎까지만 빠른 것도 같은 이유입니다. 회생제동으로 배터리에 들어가는 전류도 이 한계에 똑같이 묶입니다.
 
-제조사 설명서도 같은 내용을 담고 있습니다. 현대차 하이브리드 차 취급설명서에는 '배터리가 충분히 충전되어 회생 제동 기능이 제한됩니다'라는 안내 문구가 있고, 고전압 배터리의 충전량이 높아 배터리를 보호하려고 회생제동을 일시적으로 제한한다고 설명합니다. 테슬라 모델 Y 취급설명서도 배터리가 이미 완전히 충전된 경우 회생제동이 제한될 수 있다고 안내합니다.
+제조사 설명서의 안내도 같습니다. 현대차 하이브리드 차 취급설명서에는 '배터리가 충분히 충전되어 회생 제동 기능이 제한됩니다'라는 안내 문구가 있고, 고전압 배터리의 충전량이 높아 배터리를 보호하려고 회생제동을 일시적으로 제한한다고 설명합니다. 테슬라 모델 Y 취급설명서도 배터리가 이미 완전히 충전된 경우 회생제동이 제한될 수 있다고 안내합니다.
 
 ## 추운 날 회생제동이 약한 이유
 
-두 번째 경우가 배터리가 차가울 때입니다. 차가운 배터리를 충전하면 리튬 이온이 흑연 음극 안으로 제때 들어가지 못하고 표면에 금속 리튬으로 쌓이기 쉽습니다. 이를 리튬 석출이라고 합니다. 앞의 리뷰 논문은 기온이 낮아질수록 충전 중 리튬 석출 위험이 크게 높아진다고 정리합니다. 석출된 리튬은 배터리 용량을 깎고 안전 문제로도 이어지기 때문에, 차는 배터리가 차가우면 충전 전류를 제한하고, 회생제동으로 들어가는 전류도 함께 줄입니다.
+두 번째 경우가 배터리가 차가울 때입니다. 차가운 배터리를 충전하면 리튬 이온이 흑연 음극 안으로 제때 들어가지 못하고 표면에 금속 리튬으로 쌓이기 쉽습니다. 이를 리튬 석출이라고 합니다. 앞의 리뷰 논문은 기온이 낮아질수록 충전 중 리튬 석출 위험이 크게 높아진다고 정리합니다. 석출된 리튬은 배터리 용량을 깎고 안전 문제로도 이어집니다. 그래서 차는 배터리가 차가우면 충전 전류를 제한하고 회생제동으로 들어가는 전류도 함께 줄입니다.
 
 현대차 하이브리드 차 취급설명서는 배터리 온도가 너무 낮거나 높으면 회생제동 제한이 더 오래 이어진다고 안내합니다. 테슬라 모델 Y 취급설명서도 배터리가 차가운 경우 회생제동이 제한될 수 있다고 설명합니다. 겨울에 급속충전이 느려지는 것과 같은 원리입니다. 겨울철 배터리 온도가 주행거리와 충전에 주는 영향은 [전기차 겨울철 배터리 관리법](/blog/winter-ev-range/)에서 자세히 다뤘습니다.
 
@@ -84,4 +84,4 @@ sources:
 
 ## 정리
 
-회생제동은 모터를 발전기로 돌려 달리던 힘을 전기로 바꾸고, 그 전기로 배터리를 다시 충전하는 일입니다. 그래서 배터리가 전기를 받기 어려운 두 상황, 즉 거의 가득 찼을 때와 차가울 때 회생제동이 약해집니다. 이때 차는 마찰 브레이크로 빈자리를 채우고, 브레이크 페달은 평소처럼 작동합니다. 완충하고 바로 긴 내리막을 내려가거나 한겨울 아침에 출발할 때는 회생제동이 평소보다 약할 수 있다는 점을 기억해 두면 당황할 일이 줄어듭니다. 제한 조건과 계기판 안내 문구는 차종마다 다르니 내 차 취급설명서의 회생제동 항목을 한 번 확인해 두세요.
+회생제동은 모터를 발전기로 돌려 달리던 힘을 전기로 바꾸고, 그 전기로 배터리를 다시 충전하는 일입니다. 그래서 배터리가 전기를 받기 어려운 두 상황, 즉 거의 가득 찼을 때와 차가울 때 회생제동이 약해집니다. 이때 차는 마찰 브레이크로 빈자리를 채우고, 브레이크 페달은 평소처럼 작동합니다. 완충하고 바로 긴 내리막을 내려가거나 한겨울 아침에 출발할 때는 회생제동이 평소보다 약할 수 있습니다. 미리 알고 출발하면 당황하지 않습니다. 제한 조건과 계기판 안내 문구는 차종마다 다르니 내 차 취급설명서의 회생제동 항목을 한 번 확인해 두세요.
