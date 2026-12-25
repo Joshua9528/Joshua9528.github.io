@@ -13,6 +13,7 @@ const postLastmod = new Map(
 		.filter((f) => /\.mdx?$/.test(f))
 		.map((f) => {
 			const head = readFileSync(new URL(f, BLOG_DIR), 'utf8').split(/^---$/m)[1] ?? '';
+			/** @param {string} key */
 			const date = (key) => head.match(new RegExp(`^${key}:\\s*["']?([0-9-]+)`, 'm'))?.[1];
 			return [f.replace(/\.mdx?$/, ''), date('updatedDate') ?? date('pubDate')];
 		}),
