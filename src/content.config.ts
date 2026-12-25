@@ -28,7 +28,7 @@ const blog = defineCollection({
 				.array(
 					z.object({
 						title: z.string(),
-						url: z.string().url(),
+						url: z.url(),
 						publisher: z.string(),
 						// 출처 유형(src/lib/sources.ts의 SOURCE_TYPES). '이 글의 근거' 표시에 쓴다.
 						type: z.enum(SOURCE_TYPES).optional(),
